@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BoardPlan | ผังฟิวเจอร์บอร์ด</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#162640;font:14px "Segoe UI",Tahoma,sans-serif}header,.row,button,nav,footer{display:flex;align-items:center;gap:10px}header{background:white;padding:14px 3%;border-bottom:1px solid #dde4ee}strong{font:bold 22px Arial;letter-spacing:-.8px}strong span{color:#2664ee}small,label{font-size:12px;color:#60708a}button,input,select{font:inherit;border:1px solid #d8e0ec;border-radius:8px;color:inherit;padding:9px 13px;background:white;min-width:0}button{cursor:pointer;font-weight:600;justify-content:center}button:hover{border-color:#3976eb;filter:brightness(.96)}button svg,nav svg,h3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blue{background:#2463e9;color:white;border-color:transparent}.end{margin-left:auto}main{max-width:1650px;margin:auto;padding:20px 3%}h1{font-size:23px;margin:0}h3{display:flex;gap:9px;align-items:center;margin:0 0 14px;font-size:16px}h3 svg{color:#2266ed}.grid{display:grid;grid-template-columns:295px minmax(0,1fr);gap:18px;margin-top:16px}aside,article,section,dialog{background:white;border:1px solid #dfe5ee;border-radius:14px;overflow:hidden;box-shadow:0 2px 5px #21305506}aside{padding:19px}#upload{width:100%;flex-direction:column;background:#f5f9ff;border:1.5px dashed #89aff7;color:#205edd;padding:19px;gap:5px}#upload svg{width:27px;height:27px;margin-bottom:4px}hr{border:none;border-bottom:1px solid #e6eaf2;margin:18px 0}label{display:block;flex:1;min-width:0;margin-bottom:11px}input,select{width:100%;margin-top:5px;color:#172943;font-size:14px}input:focus{outline:2px solid #8eb7ff}article{display:flex;flex-direction:column}nav,footer{padding:12px 17px;flex-wrap:wrap}nav button{padding:6px 9px;font-size:13px}nav label{margin:0;flex:none}input[type=checkbox]{width:auto;vertical-align:middle;accent-color:#2463e9}#stage{background-color:#101c30;background-image:radial-gradient(#34435b 0.85px,transparent 1px);background-size:17px 17px;position:relative;min-height:400px;flex:1;overflow:hidden}#plan{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#plan:active{cursor:grabbing}footer{font-size:12px;gap:19px}i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}section{margin-top:16px;padding:16px 20px;overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{padding:9px 12px;border-bottom:1px solid #e7edf4}th{background:#f5f7fb;font-weight:500;color:#54667f}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td:last-child{font-weight:bold;color:#1757d8}#total{background:#ebf3ff;color:#185adc;border-radius:8px;padding:6px 12px;font-weight:600}dialog{width:min(850px,94vw);padding:22px;overflow:auto}dialog::backdrop{background:#08142dbb}canvas{display:block;max-width:100%;max-height:57vh;margin:12px auto;touch-action:none;cursor:crosshair}p{font-size:12px;line-height:1.65;color:#5b6e8c;margin:9px 0 0}.hide{display:none}#note{color:#945208}#detail{margin-top:10px}#sheet{display:none}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header,main>.row{flex-wrap:wrap}header small,header .sep{display:none}header button{font-size:12px;padding:8px}#stage{min-height:330px}main{padding:12px}footer{gap:8px}nav{padding:9px}h1{font-size:20px}}
+@page{size:A4 landscape;margin:10mm}@media print{#printName{display:block!important}header,aside,nav,button,#stage,footer,details{display:none!important}#sheet{display:block;height:112mm;width:100%}body,main{background:white;padding:0}.grid{display:block;margin-top:0}article,section{border:none;box-shadow:none;padding:0;margin:0}td,th{padding:4px}*{print-color-adjust:exact}h3{margin:0}}
+#units{display:grid;gap:3px;max-height:230px;overflow:auto;margin:8px 0}#units button{border-radius:4px;padding:5px 1px;background:#e4f5ff;color:#095d92;font-size:12px;min-width:36px}#units .off{background:#ffe8e8;color:#ad3030}#units button:disabled{opacity:.55}#scope{margin-bottom:8px}#status{font-size:13px;color:#1553ad}
+@media print{#sewSection{break-before:page}#sewSection>*:not(#sewView){display:none}#sewView svg{max-height:186mm}} @media screen{
+body{background:#f4f6fa;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;color:#192c45}header{padding:12px 3.1%;min-height:64px}main{max-width:1760px;padding:17px 3.1% 30px}.top{gap:10px;margin-bottom:15px}h1{font-size:24px;letter-spacing:-.4px}.top select{margin:0 0 0 auto;width:auto;max-width:200px}button,select,input{font-size:13px;padding:8px 12px}button{transition:background .15s}select,summary{cursor:pointer}.blue{background:#1e61da}strong{font-size:23px}
+#metrics{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:15px 0;box-shadow:0 2px 4px #21355504}.metric{display:flex;align-items:center;gap:14px;padding:0 clamp(10px,2vw,40px);border-left:1px solid #e5ebf4}.metric:first-child{border:0}.metric svg{width:40px;height:40px;padding:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;background:#ebf3ff;color:#2364d8;border-radius:11px}.metric:nth-child(2) svg{color:#6359d7;background:#f1eeff}.metric:nth-child(3) svg{color:#087c99;background:#e4f8fa}.value{font-weight:700;font-size:clamp(17px,1.55vw,25px);line-height:1.3;font-variant-numeric:tabular-nums}.value small{font-weight:400}.pass,.pass svg{color:#087552}.pass svg,#coverage.pass{background:#e7f8f0}.warn,.warn svg{color:#9b5107}.warn svg,#coverage.warn{background:#fff4e4}
+.tabs{display:flex;gap:14px;border-bottom:1px solid #d5dee9;margin:10px 0 14px}.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:12px 16px;color:#64758b;font-size:14px}.tabs button[aria-pressed=true]{color:#185dd8;border-bottom-color:#2165e8}.tabs button:hover{background:#e8eef8}
+.grid{grid-template-columns:clamp(285px,23vw,345px) minmax(0,1fr);margin:0;gap:16px;align-items:start}aside,article,section{border-radius:12px}aside{padding:17px}h3{font-size:15px;margin-bottom:10px}hr{margin:14px 0}#upload{padding:13px;gap:3px}#upload svg{width:22px;height:22px}#scope{margin-top:1px}#units button{background:#eef5ff;color:#225bb6;border:1px solid #d2e3ff;padding:4px}#units button.off{background:#fff0ee;color:#bc4538;border-color:#f6d4cf}#units{gap:5px}#status{color:#51657e}#stage{min-height:465px;height:clamp(465px,55vh,840px);flex:none;background-color:#101d31;background-image:radial-gradient(#344963 .85px,transparent .95px);background-size:19px 19px}article{position:sticky;top:12px}#layers{order:2;background:white;padding:11px 16px;border-bottom:1px solid #ebeff3}#stage{order:1}#coverage{order:3;padding:12px 16px;font-size:13px}#coverage p{margin-top:4px}nav{min-height:54px}nav b{font-size:14px}nav label{white-space:nowrap}#title{margin-right:10px}#sewSection,#materials{display:none}body[data-page=bomTab] #materials,body[data-page=sewTab] #sewSection{display:block}body[data-page=bomTab] .grid,body[data-page=sewTab] .grid{display:none}section{padding:24px}td,th{padding:12px}#detail summary{margin:20px 0 10px;font-weight:600}#detail th,#detail tr:first-child{background:#edf2fa}#detail{overflow:auto}.hide{display:none!important}
+@media(max-width:960px){.metric{gap:7px}.metric svg{width:30px;height:30px;padding:6px}.grid{grid-template-columns:270px minmax(0,1fr)}nav{gap:6px}#title{width:100%}}
+@media(max-width:790px){#metrics{grid-template-columns:1fr 1.45fr;row-gap:14px}.metric:nth-child(3){border:0}.grid{display:flex;flex-direction:column}aside,article{width:100%}article{position:static;order:-1}#stage{height:72vw;min-height:285px;max-height:480px}.tabs{gap:0}.tabs button{font-size:12px;flex:1;padding:10px 0;gap:5px}.tabs svg{display:none}.top h1{font-size:20px;width:100%}.top select{margin-left:0}.top button{margin-left:auto}.value{font-size:15px}header{gap:6px}header button{font-size:11px;padding:7px}strong{font-size:18px}header>svg{width:28px}.metric svg{display:none}section{padding:12px}nav{padding:10px}nav label{flex:auto}.top{flex-wrap:wrap}main{padding:12px 3%}}
+}@media print{.tabs,#metrics,.top,#layers,#coverage{display:none!important}#sewSection{break-before:page}}
+#exports{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;background:#e7edf6;border-radius:12px;padding:10px}#exports button{min-height:38px;padding:6px 15px}#exports b{padding:0 9px;font-size:13px;color:#415673}#exports .blue{margin-left:auto}#working{width:auto}@media(max-width:850px){#exports b{display:none}#exports button{flex:auto;padding:6px 9px}}@media print{#exports,#working{display:none!important}}</style>
+<header><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2463e9"/><path d="M6 14L20 7 34 14 20 21Z" fill="white"/><path d="M7 20L20 27 33 20M7 26L20 33 33 26" stroke="white" stroke-width="2.6" fill="none"/></svg><strong>Board<span>Plan</span></strong><small class="sep">　│　 SCG HEIM　 /　 งานติดตั้ง</small><button class="end" onclick="showGuide()" aria-haspopup="dialog">คู่มือการใช้งาน</button></header><dialog id="working" oncancel="event.preventDefault()">กำลังจัดเตรียมไฟล์…</dialog><main><div class="row top"><h1>วางแผ่นฟิวเจอร์บอร์ด</h1><select id="examples" aria-label="เลือกตัวอย่าง" onchange="if(this.value){this.value==='ba'?exampleBA():this.value==='u'?test54():sample();page('planTab');this.value=''}"><option value="">โหลดตัวอย่าง</option><option value="ba">ผังระเบียง BA • 25 Unit</option><option value="u">U54 • 17 Unit</option><option value="grid">ผังสี่เหลี่ยม • 12 Unit</option></select></div><div id="exports" role="group" aria-label="ดาวน์โหลดและพิมพ์"><b>ดาวน์โหลด</b><button onclick="output('pdf')">PDF</button><button onclick="output('excel')">Excel</button><button onclick="csv()">CSV</button><button onclick="lltOpen()" style="color:#1659bd">AAEC · LLT</button><button onclick="if(run())download('BoardPlan.svg',boardText(),'image/svg+xml')">ผัง SVG</button><button onclick="exportNet()">ผ้าใบ SVG</button><button onclick="if(run())window.print()" data-i="print">พิมพ์</button><button class="blue" onclick="output('zip')" data-i="down">โหลดครบชุด</button></div>
+<div id="metrics"></div>
+<div class="tabs" role="group" aria-label="หน้าทำงาน"><button id="planTab" aria-pressed="true" onclick="page(this.id)" data-i="grid">ผังวางแผ่น</button><button id="bomTab" aria-pressed="false" onclick="page(this.id)" data-i="list">รายการวัสดุ</button><button id="sewTab" aria-pressed="false" onclick="page(this.id)" data-i="sew">แบบตัดผ้าใบ</button></div>
+<div class="grid"><aside><h3 data-i="pic">นำเข้าผังพื้น</h3><input type="file" id="file" accept="image/*" hidden style="display:none"><button id="upload" data-i="up" onclick="$('file').click()">เลือกรูปหรือลากมาวาง<small>PNG, JPG, WebP หรือกด Ctrl + V</small></button>
+<button id="recrop" style="width:100%;margin-top:6px" class="hide" onclick="cropOpen()">ครอปใหม่</button>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#205edd;font-weight:bold">สร้างผังจากขนาด Unit</summary>
+<p>เรียงด้านยาวตามแกน X ทุกช่องขนาดเดียวกัน บวกรอยต่อ 11 มม. ระหว่าง Unit ทั้งสองแกน</p>
+<select id="keta" aria-label="Keta"><option value="3814">U36 · 3,814 มม.</option><option selected value="4714">U45 · 4,714 มม.</option><option value="4939">U47 · 4,939 มม.</option><option value="5614">U54 · 5,614 มม.</option><option value="6064">U59 · 6,064 มม.</option><option value="6514">U63 · 6,514 มม.</option></select>
+<select id="tsuma" aria-label="Tsuma"><option value="2464">Full Tsuma · 2,464 มม.</option><option value="1339">Sub Tsuma · 1,339 มม.</option></select>
+<div class="row"><label>คอลัมน์<input id="nx" type="number" min="1" max="15" value="2"></label><label>แถว<input id="ny" type="number" min="1" max="30" value="4"></label></div>
+<button style="width:100%" onclick="preset()">สร้างผังใหม่แทนผังปัจจุบัน</button></details>
+<hr><div id="autoPanel" hidden><b id="review" style="color:#1553ad"></b><details id="autoOptions"><summary id="autoLabel" style="cursor:pointer;margin:8px 0"></summary><div id="choices"></div></details></div>
+<details id="manual"><summary style="cursor:pointer;font-weight:600;margin:12px 0">แก้ไขขนาดและแนวเอง (ถ้าจำเป็น)</summary><p>ขนาดรวมรอยต่อ 11 มม. • แนวภายในวัดที่กึ่งกลางรอยต่อ</p><label>ชื่อแบบ / ชั้น<input id="floor" maxlength="60" value="ชั้น 3 • ผังตัวอย่าง"></label>
+<div class="row"><label>กว้าง X (มม.)<input id="w" type="number" value="16824"></label><label>ลึก Y (มม.)<input id="h" type="number" value="9900"></label></div>
+<label>แนวตั้งภายใน X จากซ้าย (มม.)<input id="xs" value="4700, 12124" placeholder="เว้นว่างเมื่อไม่มีแนว"></label>
+<label>แนวนอนภายใน Y จากบน (มม.)<input id="ys" value="2475, 4950, 7425" placeholder="เว้นว่างเมื่อไม่มีแนว"></label>
+</details><hr><h3 data-i="sliders">ตั้งค่าการวาง</h3><select id="scope" aria-label="ระดับชั้น"><option value="top">ชั้นบนสุด • คิดเฉพาะ Unit ไม่มี X</option><option value="lower">ชั้นล่าง • ไม่คิดทั้งชั้น</option></select>
+<label style="font-weight:bold;color:#1756bd">แนวรอยต่อกลาง Tsuma<select id="rotate" onchange="if($('w').value&&$('h').value){$('tarp').checked=false;run()}"><option value="cross" selected>หมุน 90° • ปิดช่องแดง</option><option value="normal">วางตามแนวเดิม</option></select></label><p id="rotInfo"></p><hr><h3 data-i="grid">เลือก Unit</h3><div id="status"></div><div id="units"></div><p>กดเพื่อรวมหรือตัด Unit ออก • นับลงทีละคอลัมน์</p><br>
+<p id="note"></p><p>ระบบคำนวณใหม่เมื่อเปลี่ยนค่า</p></aside>
+<article><div id="layers" class="row"><small>ลากเพื่อเลื่อนผัง • ใช้ + / − เพื่อซูม</small><label style="margin:0 0 0 auto"><input type="checkbox" id="offset" checked onchange="draw()"> เส้นประแดง Offset</label><input type="checkbox" id="tarp" hidden></div><nav><b id="title"></b><label><input id="showU" type="checkbox" checked onchange="draw()"> ขนาด U</label><label id="bgLabel" class="hide"><input type="checkbox" id="bg" checked> รูปต้นฉบับ</label><button class="end" onclick="zoom(.8)" aria-label="ย่อ">−</button><small id="pct">100%</small><button onclick="zoom(1.25)" aria-label="ขยาย">＋</button><button onclick="fit()" data-i="fit" title="พอดีจอ"></button></nav>
+<div id="stage"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="printName" style="display:none"></div><svg id="sheet"></svg>
+<div id="coverage"><b id="risk"></b><p>เส้นประแดงวัดจากขอบ Unit • Tsuma 557 มม. ซ้าย–ขวา • Keta 281 มม. บน–ล่าง • พื้นแดงคือส่วนที่แผ่นปิดไม่ถึงภายใน Unit</p></div></article></div>
+<section id="materials"><div class="row"><h3 style="margin:0" data-i="list">รายการวัสดุ (BOM)</h3><span class="end" id="total"></span></div><br><table><thead><tr><th>Part ID</th><th>PP Board หนา 3 มม.</th><th>เต็มแผ่น</th><th>ตัดปลาย</th><th>รวม (แผ่น)</th></tr></thead><tbody id="bom"></tbody></table><details open id="detail"><summary>รายละเอียดการตัดรายแนว</summary><table id="cuts"></table></details><p>ขอบบน–ล่างใช้ 408 มม. • ซ้าย–ขวา 612 มม. • แนวกลาง 817 มม. วางซ้อนกันที่จุดตัด ไม่หักเศษใช้ซ้ำระหว่างแนว</p></section><section id="sewSection"><h3>แบบตัดผ้าใบคลุมทั้งผัง • หน่วย มม.</h3><div class="row" style="flex-wrap:wrap"><label style="max-width:210px">เผื่อเย็บต่อขอบ (มม.)<input type="number" id="seam" min="1" max="100" value="20" onchange="run()"></label></div><b id="fabric"></b><p>ขยายแนวผ้าใบออกจากขอบ Unit ด้านละ 36 มม. รวมขอบเว้า • แยกชายข้างทุกด้านเพื่อเย็บประกบมุม • ระยะคลุมลงหลังเย็บ 120 มม. • ค่าเผื่อเริ่มต้น 20 มม. ต่อขอบ ใช้กับหัว ท้าย ขอบบน และพับชายล่าง</p><div id="sewView"></div><details><summary>ตารางจับคู่มุม</summary><table><thead><tr><th>ชิ้น</th><th>ยาวหลังเย็บ</th><th>ขนาดตัด</th><th>ต่อหัว</th><th>ต่อท้าย</th></tr></thead><tbody id="pieces"></tbody></table></details></section></main>
+<dialog id="dlg"><h3>ครอปผังพื้น</h3>ลากกรอบให้ชิดขอบผังชั้นบนสุดเพียงชั้นเดียว ระบบจะหาเส้นตรงแนวนอนและแนวตั้ง<canvas id="cv"></canvas><div class="row"><button onclick="cropOpen()">เต็มรูป</button><button class="end" onclick="$('dlg').close()">ยกเลิก</button><button class="blue" onclick="detect()">ครอปและจัดวางอัตโนมัติ</button></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<style id="helpCSS">
+#help{width:min(760px,95vw);padding:0;color:#1b3353;background:white;font:15px/1.65 "Segoe UI","Noto Sans Thai",Tahoma,sans-serif}#help .bar{background:#112945;color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0}#help h2{font-size:20px;margin:0}#help .bar button{background:#ffffff15;color:white;border:1px solid #ffffff44;border-radius:7px;padding:6px 14px;cursor:pointer}#how{padding:18px 22px}#how details{border-bottom:1px solid #dce5ef;padding:13px 0}#how summary{color:#174fb3;font-weight:650;cursor:pointer}#how p,#how li{font:inherit;color:#314963;margin:8px 0}#how ol{padding-left:24px}#how .tip{background:#edf5ff;padding:12px;border-radius:8px}#how input{padding:10px;width:100%;border:1px solid #bdcde3;font:inherit;border-radius:8px;box-sizing:border-box}body:has(#help[open]){overflow:hidden}#help[open]{max-height:90vh}#how strong{font:inherit;font-weight:bold;letter-spacing:0}
+@media(max-width:980px){header{flex-wrap:wrap}header .sep{display:none}header button{padding:7px;font-size:12px}}@media(max-width:650px){header .end{margin-left:0}header:after{content:"";flex-basis:100%;order:1}header button{order:2;flex:1;white-space:nowrap}header button svg{display:none}header{gap:4px}}
+</style>
+<div class="bar"><h2 id="helpTitle">BoardPlan • คู่มือการใช้งาน</h2><button onclick="$('help').close()">ปิด ×</button></div>
+<div id="how">
+<input type="search" id="findHelp" aria-label="ค้นหาในคู่มือ" placeholder="ค้นหา เช่น ครอป ช่องแดง เผื่อเย็บ หรือ ZIP" oninput="filterHelp()">
+<p class="tip">เริ่มจากผังชั้นบนสุด → ตรวจรุ่นและช่องที่ตัดออก → ตรวจเส้นประแดง → ตรวจ BOM และแบบตัด → โหลดครบชุด</p>
+<div id="emptyHelp" hidden>ไม่พบหัวข้อ ลองใช้คำสั้นลงหรือล้างคำค้น</div>
+<details id="intro"><summary>01　นำเข้ารูปและครอปผัง</summary>
+<ol><li>เปิดแท็บ <b>ผังวางแผ่น</b> เลือกไฟล์ PNG, JPG หรือ WebP ลากรูปมาวาง หรือกด Ctrl + V</li><li>ลากกรอบชิดเส้นนอกของชั้นบนสุดเพียงชั้นเดียว ให้เห็นขอบครบและรหัสอยู่ในช่อง เช่น 54U และ 54Sub แล้วกด <b>ครอปและจัดวางอัตโนมัติ</b></li><li>ตรวจรุ่นแต่ละคอลัมน์และ Full / Sub ของแต่ละแถว หากอ่านไม่ครบให้เลือกเฉพาะช่องที่ขาด ลองครอปใหม่ถ้าเส้นหายหรือจำนวนช่องผิด</li></ol>
+<p>เหมาะกับผังตารางแนวตรงที่ด้านยาวอยู่แนวนอนและมีรหัสชัดเจน ควรตรวจเทียบภาพเสมอ โดยเฉพาะช่องเว้า กากบาท และผังที่วาง Unit เหลื่อมกัน</p></details>
+<details><summary>02　สร้างผังเองและแก้ขนาด Unit</summary>
+<p>กด <b>สร้างผังจากขนาด Unit</b> เลือก Keta ตามรุ่น U36, U45, U47, U54, U59 หรือ U63 และ Tsuma แบบ Full 2,464 หรือ Sub 1,339 มม. ใส่จำนวนคอลัมน์และแถวแล้วสร้างผัง</p>
+<p>กรณีกำหนดเอง ระบุขนาดรวมรอยต่อ 11 มม. ระหว่าง Unit แต่ละคู่ แนว X วัดจากซ้าย แนว Y วัดจากบนถึงกึ่งกลางรอยต่อ คั่นด้วยจุลภาค เช่น U45 สองตัวเรียงยาวได้ 9,439 มม. แนวกลางอยู่ที่ 4,719.5 มม. ให้พิมพ์ 4719.5 โดยไม่ใส่เครื่องหมายหลักพัน</p></details>
+<details><summary>03　ตรวจเลข Unit และช่องที่ไม่คิดวัสดุ</summary>
+<p>BA หมายถึงระเบียง ไม่คลุมแผ่นหรือผ้าใบ ตรวจช่อง BA ก่อนส่งต่อ หากอ่านผิดให้ตัดช่องนั้นออกด้วยตนเอง เลขเริ่มซ้ายบน นับลงจนสุดแล้วกลับขึ้นต้นคอลัมน์ถัดไป กดช่อง ✓ เพื่อเปลี่ยนเป็น × สำหรับ Unit กากบาทหรือช่องว่าง กดซ้ำเพื่อคืนค่า เลขช่องอื่นคงเดิม เลือกชั้นล่างจะได้ยอดศูนย์</p>
+<p>ตัวอย่าง U54 มี 3 คอลัมน์ 6 แถว ช่องเว้าล่างกลางคือ Unit 12 เมื่อตัดออกเหลือ 17 Unit รวม 3 Sub และ 14 Full ขนาด 16,864 × 13,714 มม.</p></details>
+<details><summary>04　อ่านเส้นประแดง Offset และแก้ช่องแดง</summary>
+<p><svg width="66" height="14"><path d="M0 7H66" stroke="#e43b43" stroke-width="3" stroke-dasharray="9 5"/></svg> เส้นประแดงคือแนวเป้าหมาย วัดเข้าไปจากขอบจริงของ Unit ด้าน Tsuma 557 มม. และ Keta 281 มม. รอยต่อ 11 มม. คิดแยก</p>
+<p><svg width="66" height="14"><rect width="66" height="14" fill="#ff4248" opacity=".7"/></svg> แถบแดงคือพื้นที่ภายใน Unit ที่แผ่นยังปิดไม่ถึง ลองเลือก <b>หมุน 90°</b> เพื่อให้ด้านยาว 1,300 มม. พาดข้ามรอยต่อ Tsuma 1,125 มม. แล้วตรวจสถานะอีกครั้ง</p>
+<p>ผัง U54 ตัวอย่างใช้ 130 แผ่นเมื่อวางตามแนวเดิม หรือ 140 แผ่นเมื่อหมุนปิดช่องแดง คำว่า “ปิดครบ” ตรวจเฉพาะพื้นที่ตามแบบภายใน Unit ควรตรวจรอยต่อและระยะจริงก่อนติดตั้ง</p></details>
+<details id="materialsHelp"><summary>05　ตรวจรายการวัสดุ BOM และการตัด</summary>
+<p>สีฟ้า AAEC10220 กว้าง 817 มม. สำหรับแนวกลาง สีส้ม AAEC10250 กว้าง 408 มม. สำหรับขอบบนและล่าง สีม่วง AAEC10260 กว้าง 612 มม. สำหรับขอบซ้ายและขวา ทุกแผ่นยาว 1,300 มม. หนา 3 มม.</p>
+<p>ตรวจแผ่นเต็มและแผ่นตัดปลายรายแนว รายการหมุนใช้ช่วง 817 มม. ยอดรวมยังไม่หักเศษที่อาจใช้ซ้ำ กด <b>Excel</b> เพื่อรับไฟล์ .xlsx พร้อมสูตรและตารางแยกชีต หรือกด CSV สำหรับข้อมูลดิบ</p></details>
+<details id="fabricHelp"><summary>06　อ่านแบบตัดผ้าใบและเผื่อเย็บมุม</summary>
+<p>ชิ้น A คือผืนบน ขยายจากแนว Unit ด้านละ 36 มม. รวมขอบเว้า ชิ้น B คือชายข้างที่ต้องคลุมลง 120 มม. หลังเย็บ ใช้เลข B บนผังเทียบคู่หัวและท้ายในตาราง</p>
+<p>ค่าเริ่มต้นเผื่อเย็บ 20 มม. ต่อขอบ ชาย B จึงกว้างตัด 160 มม. และยาวเพิ่ม 40 มม. เมื่อแก้ค่าเผื่อให้กดออกจากช่องแล้วตรวจขนาดใหม่ สีส้มคือแนวตัด เส้นประฟ้าคือแนวเย็บ</p>
+<p>ใช้ตัวเลขกำกับก่อนตัด ตรวจหน้ากว้างม้วน ตะเข็บต่อผืนบน วัสดุเสริมมุม และวิธีซีลตามวัสดุจริงแยกต่างหาก</p></details>
+<details><summary>07　โหลดครบชุด ZIP และส่งต่องาน</summary>
+<p>กด <b>โหลดครบชุด</b> เพื่อเก็บผังปัจจุบัน ส่ง ZIP ให้ผู้รับแตกไฟล์ก่อนเปิด <b>BoardPlan.html</b> ด้วย Chrome หรือ Edge ผู้รับแก้ไขต่อและดาวน์โหลดชุดใหม่ได้ คู่มือเปิดแยกได้จาก Guide.html</p>
+<p>ชุดนี้ไม่แนบภาพต้นฉบับ หากต้องครอปใหม่ให้ใช้ภาพเดิมอีกครั้ง ตรวจ House_ID, Unit และ Position ที่ปุ่ม AAEC · LLT ก่อนโหลดชุด ไฟล์ lltfileup.csv มีเฉพาะแผ่น AAEC เปิดผ่านการนำเข้าข้อมูลแบบข้อความเพื่อรักษาเลขศูนย์หน้า Unit ในชุดมี PDF รวมผัง BOM และแบบเย็บ พร้อม Excel 6 ชีต เลือกโหลดไฟล์เดี่ยวได้จากแถบดาวน์โหลดด้านบน</p>
+<p>ควรโหลดชุดเก็บไว้ก่อนรีเฟรช ปิดหน้า เปลี่ยนตัวอย่าง หรือนำเข้าผังใหม่ เพราะเว็บไม่บันทึกการเปลี่ยนแปลงไว้บนเซิร์ฟเวอร์</p></details>
+</div></dialog>
+
+<dialog id="lltBox" style="max-width:96vw;width:900px"><div class="row"><h3>AAEC • lltfileup.csv</h3><button class="end" onclick="$('lltBox').close()">ปิด ×</button></div>
+<p>ตรวจรหัสบ้านและการลง Unit ก่อนนำเข้า • ไฟล์นี้มีเฉพาะ AAEC ตามผังปัจจุบัน • Method, Place และ Station เว้นว่างตามตัวอย่าง</p><br>
+<div class="row" style="flex-wrap:wrap" oninput="upPreview()">
+<label style="min-width:145px">House_ID<input id="houseID" value="DEMO001" maxlength="40"></label>
+<label style="min-width:145px">ลงจำนวนที่<select id="assign"><option value="00">รวม Unit 00</option></select></label>
+<label style="min-width:145px">Position<input id="partPlace" value="Installation" readonly></label></div>
+<p>รวมทั้งบ้านที่ Unit 00 • หนึ่งแถวต่อรหัส AAEC • Position ใช้ Installation</p>
+<div style="overflow:auto;max-height:40vh;margin:16px 0"><table id="lltdata"></table></div>
+<div class="row"><b id="lltsum"></b><button class="blue end" onclick="lltSave()">โหลด lltfileup.csv</button></div></dialog><script>const shellText="\u003c!DOCTYPE html>\u003chtml lang=\"th\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>BoardPlan | ผังฟิวเจอร์บอร์ด\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#162640;font:14px \"Segoe UI\",Tahoma,sans-serif}header,.row,button,nav,footer{display:flex;align-items:center;gap:10px}header{background:white;padding:14px 3%;border-bottom:1px solid #dde4ee}strong{font:bold 22px Arial;letter-spacing:-.8px}strong span{color:#2664ee}small,label{font-size:12px;color:#60708a}button,input,select{font:inherit;border:1px solid #d8e0ec;border-radius:8px;color:inherit;padding:9px 13px;background:white;min-width:0}button{cursor:pointer;font-weight:600;justify-content:center}button:hover{border-color:#3976eb;filter:brightness(.96)}button svg,nav svg,h3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blue{background:#2463e9;color:white;border-color:transparent}.end{margin-left:auto}main{max-width:1650px;margin:auto;padding:20px 3%}h1{font-size:23px;margin:0}h3{display:flex;gap:9px;align-items:center;margin:0 0 14px;font-size:16px}h3 svg{color:#2266ed}.grid{display:grid;grid-template-columns:295px minmax(0,1fr);gap:18px;margin-top:16px}aside,article,section,dialog{background:white;border:1px solid #dfe5ee;border-radius:14px;overflow:hidden;box-shadow:0 2px 5px #21305506}aside{padding:19px}#upload{width:100%;flex-direction:column;background:#f5f9ff;border:1.5px dashed #89aff7;color:#205edd;padding:19px;gap:5px}#upload svg{width:27px;height:27px;margin-bottom:4px}hr{border:none;border-bottom:1px solid #e6eaf2;margin:18px 0}label{display:block;flex:1;min-width:0;margin-bottom:11px}input,select{width:100%;margin-top:5px;color:#172943;font-size:14px}input:focus{outline:2px solid #8eb7ff}article{display:flex;flex-direction:column}nav,footer{padding:12px 17px;flex-wrap:wrap}nav button{padding:6px 9px;font-size:13px}nav label{margin:0;flex:none}input[type=checkbox]{width:auto;vertical-align:middle;accent-color:#2463e9}#stage{background-color:#101c30;background-image:radial-gradient(#34435b 0.85px,transparent 1px);background-size:17px 17px;position:relative;min-height:400px;flex:1;overflow:hidden}#plan{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#plan:active{cursor:grabbing}footer{font-size:12px;gap:19px}i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}section{margin-top:16px;padding:16px 20px;overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{padding:9px 12px;border-bottom:1px solid #e7edf4}th{background:#f5f7fb;font-weight:500;color:#54667f}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td:last-child{font-weight:bold;color:#1757d8}#total{background:#ebf3ff;color:#185adc;border-radius:8px;padding:6px 12px;font-weight:600}dialog{width:min(850px,94vw);padding:22px;overflow:auto}dialog::backdrop{background:#08142dbb}canvas{display:block;max-width:100%;max-height:57vh;margin:12px auto;touch-action:none;cursor:crosshair}p{font-size:12px;line-height:1.65;color:#5b6e8c;margin:9px 0 0}.hide{display:none}#note{color:#945208}#detail{margin-top:10px}#sheet{display:none}\n@media(max-width:850px){.grid{grid-template-columns:1fr}header,main>.row{flex-wrap:wrap}header small,header .sep{display:none}header button{font-size:12px;padding:8px}#stage{min-height:330px}main{padding:12px}footer{gap:8px}nav{padding:9px}h1{font-size:20px}}\n@page{size:A4 landscape;margin:10mm}@media print{#printName{display:block!important}header,aside,nav,button,#stage,footer,details{display:none!important}#sheet{display:block;height:112mm;width:100%}body,main{background:white;padding:0}.grid{display:block;margin-top:0}article,section{border:none;box-shadow:none;padding:0;margin:0}td,th{padding:4px}*{print-color-adjust:exact}h3{margin:0}}\n#units{display:grid;gap:3px;max-height:230px;overflow:auto;margin:8px 0}#units button{border-radius:4px;padding:5px 1px;background:#e4f5ff;color:#095d92;font-size:12px;min-width:36px}#units .off{background:#ffe8e8;color:#ad3030}#units button:disabled{opacity:.55}#scope{margin-bottom:8px}#status{font-size:13px;color:#1553ad}\n@media print{#sewSection{break-before:page}#sewSection>*:not(#sewView){display:none}#sewView svg{max-height:186mm}} @media screen{\nbody{background:#f4f6fa;font-family:\"Segoe UI\",\"Noto Sans Thai\",Tahoma,sans-serif;color:#192c45}header{padding:12px 3.1%;min-height:64px}main{max-width:1760px;padding:17px 3.1% 30px}.top{gap:10px;margin-bottom:15px}h1{font-size:24px;letter-spacing:-.4px}.top select{margin:0 0 0 auto;width:auto;max-width:200px}button,select,input{font-size:13px;padding:8px 12px}button{transition:background .15s}select,summary{cursor:pointer}.blue{background:#1e61da}strong{font-size:23px}\n#metrics{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:15px 0;box-shadow:0 2px 4px #21355504}.metric{display:flex;align-items:center;gap:14px;padding:0 clamp(10px,2vw,40px);border-left:1px solid #e5ebf4}.metric:first-child{border:0}.metric svg{width:40px;height:40px;padding:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;background:#ebf3ff;color:#2364d8;border-radius:11px}.metric:nth-child(2) svg{color:#6359d7;background:#f1eeff}.metric:nth-child(3) svg{color:#087c99;background:#e4f8fa}.value{font-weight:700;font-size:clamp(17px,1.55vw,25px);line-height:1.3;font-variant-numeric:tabular-nums}.value small{font-weight:400}.pass,.pass svg{color:#087552}.pass svg,#coverage.pass{background:#e7f8f0}.warn,.warn svg{color:#9b5107}.warn svg,#coverage.warn{background:#fff4e4}\n.tabs{display:flex;gap:14px;border-bottom:1px solid #d5dee9;margin:10px 0 14px}.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:12px 16px;color:#64758b;font-size:14px}.tabs button[aria-pressed=true]{color:#185dd8;border-bottom-color:#2165e8}.tabs button:hover{background:#e8eef8}\n.grid{grid-template-columns:clamp(285px,23vw,345px) minmax(0,1fr);margin:0;gap:16px;align-items:start}aside,article,section{border-radius:12px}aside{padding:17px}h3{font-size:15px;margin-bottom:10px}hr{margin:14px 0}#upload{padding:13px;gap:3px}#upload svg{width:22px;height:22px}#scope{margin-top:1px}#units button{background:#eef5ff;color:#225bb6;border:1px solid #d2e3ff;padding:4px}#units button.off{background:#fff0ee;color:#bc4538;border-color:#f6d4cf}#units{gap:5px}#status{color:#51657e}#stage{min-height:465px;height:clamp(465px,55vh,840px);flex:none;background-color:#101d31;background-image:radial-gradient(#344963 .85px,transparent .95px);background-size:19px 19px}article{position:sticky;top:12px}#layers{order:2;background:white;padding:11px 16px;border-bottom:1px solid #ebeff3}#stage{order:1}#coverage{order:3;padding:12px 16px;font-size:13px}#coverage p{margin-top:4px}nav{min-height:54px}nav b{font-size:14px}nav label{white-space:nowrap}#title{margin-right:10px}#sewSection,#materials{display:none}body[data-page=bomTab] #materials,body[data-page=sewTab] #sewSection{display:block}body[data-page=bomTab] .grid,body[data-page=sewTab] .grid{display:none}section{padding:24px}td,th{padding:12px}#detail summary{margin:20px 0 10px;font-weight:600}#detail th,#detail tr:first-child{background:#edf2fa}#detail{overflow:auto}.hide{display:none!important}\n@media(max-width:960px){.metric{gap:7px}.metric svg{width:30px;height:30px;padding:6px}.grid{grid-template-columns:270px minmax(0,1fr)}nav{gap:6px}#title{width:100%}}\n@media(max-width:790px){#metrics{grid-template-columns:1fr 1.45fr;row-gap:14px}.metric:nth-child(3){border:0}.grid{display:flex;flex-direction:column}aside,article{width:100%}article{position:static;order:-1}#stage{height:72vw;min-height:285px;max-height:480px}.tabs{gap:0}.tabs button{font-size:12px;flex:1;padding:10px 0;gap:5px}.tabs svg{display:none}.top h1{font-size:20px;width:100%}.top select{margin-left:0}.top button{margin-left:auto}.value{font-size:15px}header{gap:6px}header button{font-size:11px;padding:7px}strong{font-size:18px}header>svg{width:28px}.metric svg{display:none}section{padding:12px}nav{padding:10px}nav label{flex:auto}.top{flex-wrap:wrap}main{padding:12px 3%}}\n}@media print{.tabs,#metrics,.top,#layers,#coverage{display:none!important}#sewSection{break-before:page}}\n#exports{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;background:#e7edf6;border-radius:12px;padding:10px}#exports button{min-height:38px;padding:6px 15px}#exports b{padding:0 9px;font-size:13px;color:#415673}#exports .blue{margin-left:auto}#working{width:auto}@media(max-width:850px){#exports b{display:none}#exports button{flex:auto;padding:6px 9px}}@media print{#exports,#working{display:none!important}}\u003c/style>\n\u003cheader>\u003csvg width=\"37\" height=\"37\" viewBox=\"0 0 40 40\">\u003crect width=\"40\" height=\"40\" rx=\"10\" fill=\"#2463e9\"/>\u003cpath d=\"M6 14L20 7 34 14 20 21Z\" fill=\"white\"/>\u003cpath d=\"M7 20L20 27 33 20M7 26L20 33 33 26\" stroke=\"white\" stroke-width=\"2.6\" fill=\"none\"/>\u003c/svg>\u003cstrong>Board\u003cspan>Plan\u003c/span>\u003c/strong>\u003csmall class=\"sep\">　│　 SCG HEIM　 /　 งานติดตั้ง\u003c/small>\u003cbutton class=\"end\" onclick=\"showGuide()\" aria-haspopup=\"dialog\">คู่มือการใช้งาน\u003c/button>\u003c/header>\u003cdialog id=\"working\" oncancel=\"event.preventDefault()\">กำลังจัดเตรียมไฟล์…\u003c/dialog>\u003cmain>\u003cdiv class=\"row top\">\u003ch1>วางแผ่นฟิวเจอร์บอร์ด\u003c/h1>\u003cselect id=\"examples\" aria-label=\"เลือกตัวอย่าง\" onchange=\"if(this.value){this.value==='ba'?exampleBA():this.value==='u'?test54():sample();page('planTab');this.value=''}\">\u003coption value=\"\">โหลดตัวอย่าง\u003c/option>\u003coption value=\"ba\">ผังระเบียง BA • 25 Unit\u003c/option>\u003coption value=\"u\">U54 • 17 Unit\u003c/option>\u003coption value=\"grid\">ผังสี่เหลี่ยม • 12 Unit\u003c/option>\u003c/select>\u003c/div>\u003cdiv id=\"exports\" role=\"group\" aria-label=\"ดาวน์โหลดและพิมพ์\">\u003cb>ดาวน์โหลด\u003c/b>\u003cbutton onclick=\"output('pdf')\">PDF\u003c/button>\u003cbutton onclick=\"output('excel')\">Excel\u003c/button>\u003cbutton onclick=\"csv()\">CSV\u003c/button>\u003cbutton onclick=\"lltOpen()\" style=\"color:#1659bd\">AAEC · LLT\u003c/button>\u003cbutton onclick=\"if(run())download('BoardPlan.svg',boardText(),'image/svg+xml')\">ผัง SVG\u003c/button>\u003cbutton onclick=\"exportNet()\">ผ้าใบ SVG\u003c/button>\u003cbutton onclick=\"if(run())window.print()\" data-i=\"print\">พิมพ์\u003c/button>\u003cbutton class=\"blue\" onclick=\"output('zip')\" data-i=\"down\">โหลดครบชุด\u003c/button>\u003c/div>\n\u003cdiv id=\"metrics\">\u003c/div>\n\u003cdiv class=\"tabs\" role=\"group\" aria-label=\"หน้าทำงาน\">\u003cbutton id=\"planTab\" aria-pressed=\"true\" onclick=\"page(this.id)\" data-i=\"grid\">ผังวางแผ่น\u003c/button>\u003cbutton id=\"bomTab\" aria-pressed=\"false\" onclick=\"page(this.id)\" data-i=\"list\">รายการวัสดุ\u003c/button>\u003cbutton id=\"sewTab\" aria-pressed=\"false\" onclick=\"page(this.id)\" data-i=\"sew\">แบบตัดผ้าใบ\u003c/button>\u003c/div>\n\u003cdiv class=\"grid\">\u003caside>\u003ch3 data-i=\"pic\">นำเข้าผังพื้น\u003c/h3>\u003cinput type=\"file\" id=\"file\" accept=\"image/*\" hidden style=\"display:none\">\u003cbutton id=\"upload\" data-i=\"up\" onclick=\"$('file').click()\">เลือกรูปหรือลากมาวาง\u003csmall>PNG, JPG, WebP หรือกด Ctrl + V\u003c/small>\u003c/button>\n\u003cbutton id=\"recrop\" style=\"width:100%;margin-top:6px\" class=\"hide\" onclick=\"cropOpen()\">ครอปใหม่\u003c/button>\n\u003cdetails style=\"margin-top:14px\">\u003csummary style=\"cursor:pointer;color:#205edd;font-weight:bold\">สร้างผังจากขนาด Unit\u003c/summary>\n\u003cp>เรียงด้านยาวตามแกน X ทุกช่องขนาดเดียวกัน บวกรอยต่อ 11 มม. ระหว่าง Unit ทั้งสองแกน\u003c/p>\n\u003cselect id=\"keta\" aria-label=\"Keta\">\u003coption value=\"3814\">U36 · 3,814 มม.\u003c/option>\u003coption selected value=\"4714\">U45 · 4,714 มม.\u003c/option>\u003coption value=\"4939\">U47 · 4,939 มม.\u003c/option>\u003coption value=\"5614\">U54 · 5,614 มม.\u003c/option>\u003coption value=\"6064\">U59 · 6,064 มม.\u003c/option>\u003coption value=\"6514\">U63 · 6,514 มม.\u003c/option>\u003c/select>\n\u003cselect id=\"tsuma\" aria-label=\"Tsuma\">\u003coption value=\"2464\">Full Tsuma · 2,464 มม.\u003c/option>\u003coption value=\"1339\">Sub Tsuma · 1,339 มม.\u003c/option>\u003c/select>\n\u003cdiv class=\"row\">\u003clabel>คอลัมน์\u003cinput id=\"nx\" type=\"number\" min=\"1\" max=\"15\" value=\"2\">\u003c/label>\u003clabel>แถว\u003cinput id=\"ny\" type=\"number\" min=\"1\" max=\"30\" value=\"4\">\u003c/label>\u003c/div>\n\u003cbutton style=\"width:100%\" onclick=\"preset()\">สร้างผังใหม่แทนผังปัจจุบัน\u003c/button>\u003c/details>\n\u003chr>\u003cdiv id=\"autoPanel\" hidden>\u003cb id=\"review\" style=\"color:#1553ad\">\u003c/b>\u003cdetails id=\"autoOptions\">\u003csummary id=\"autoLabel\" style=\"cursor:pointer;margin:8px 0\">\u003c/summary>\u003cdiv id=\"choices\">\u003c/div>\u003c/details>\u003c/div>\n\u003cdetails id=\"manual\">\u003csummary style=\"cursor:pointer;font-weight:600;margin:12px 0\">แก้ไขขนาดและแนวเอง (ถ้าจำเป็น)\u003c/summary>\u003cp>ขนาดรวมรอยต่อ 11 มม. • แนวภายในวัดที่กึ่งกลางรอยต่อ\u003c/p>\u003clabel>ชื่อแบบ / ชั้น\u003cinput id=\"floor\" maxlength=\"60\" value=\"ชั้น 3 • ผังตัวอย่าง\">\u003c/label>\n\u003cdiv class=\"row\">\u003clabel>กว้าง X (มม.)\u003cinput id=\"w\" type=\"number\" value=\"16824\">\u003c/label>\u003clabel>ลึก Y (มม.)\u003cinput id=\"h\" type=\"number\" value=\"9900\">\u003c/label>\u003c/div>\n\u003clabel>แนวตั้งภายใน X จากซ้าย (มม.)\u003cinput id=\"xs\" value=\"4700, 12124\" placeholder=\"เว้นว่างเมื่อไม่มีแนว\">\u003c/label>\n\u003clabel>แนวนอนภายใน Y จากบน (มม.)\u003cinput id=\"ys\" value=\"2475, 4950, 7425\" placeholder=\"เว้นว่างเมื่อไม่มีแนว\">\u003c/label>\n\u003c/details>\u003chr>\u003ch3 data-i=\"sliders\">ตั้งค่าการวาง\u003c/h3>\u003cselect id=\"scope\" aria-label=\"ระดับชั้น\">\u003coption value=\"top\">ชั้นบนสุด • คิดเฉพาะ Unit ไม่มี X\u003c/option>\u003coption value=\"lower\">ชั้นล่าง • ไม่คิดทั้งชั้น\u003c/option>\u003c/select>\n\u003clabel style=\"font-weight:bold;color:#1756bd\">แนวรอยต่อกลาง Tsuma\u003cselect id=\"rotate\" onchange=\"if($('w').value&&$('h').value){$('tarp').checked=false;run()}\">\u003coption value=\"cross\" selected>หมุน 90° • ปิดช่องแดง\u003c/option>\u003coption value=\"normal\">วางตามแนวเดิม\u003c/option>\u003c/select>\u003c/label>\u003cp id=\"rotInfo\">\u003c/p>\u003chr>\u003ch3 data-i=\"grid\">เลือก Unit\u003c/h3>\u003cdiv id=\"status\">\u003c/div>\u003cdiv id=\"units\">\u003c/div>\u003cp>กดเพื่อรวมหรือตัด Unit ออก • นับลงทีละคอลัมน์\u003c/p>\u003cbr>\n\u003cp id=\"note\">\u003c/p>\u003cp>ระบบคำนวณใหม่เมื่อเปลี่ยนค่า\u003c/p>\u003c/aside>\n\u003carticle>\u003cdiv id=\"layers\" class=\"row\">\u003csmall>ลากเพื่อเลื่อนผัง • ใช้ + / − เพื่อซูม\u003c/small>\u003clabel style=\"margin:0 0 0 auto\">\u003cinput type=\"checkbox\" id=\"offset\" checked onchange=\"draw()\"> เส้นประแดง Offset\u003c/label>\u003cinput type=\"checkbox\" id=\"tarp\" hidden>\u003c/div>\u003cnav>\u003cb id=\"title\">\u003c/b>\u003clabel>\u003cinput id=\"showU\" type=\"checkbox\" checked onchange=\"draw()\"> ขนาด U\u003c/label>\u003clabel id=\"bgLabel\" class=\"hide\">\u003cinput type=\"checkbox\" id=\"bg\" checked> รูปต้นฉบับ\u003c/label>\u003cbutton class=\"end\" onclick=\"zoom(.8)\" aria-label=\"ย่อ\">−\u003c/button>\u003csmall id=\"pct\">100%\u003c/small>\u003cbutton onclick=\"zoom(1.25)\" aria-label=\"ขยาย\">＋\u003c/button>\u003cbutton onclick=\"fit()\" data-i=\"fit\" title=\"พอดีจอ\">\u003c/button>\u003c/nav>\n\u003cdiv id=\"stage\">\u003csvg id=\"plan\" xmlns=\"http://www.w3.org/2000/svg\">\u003c/svg>\u003c/div>\u003cdiv id=\"printName\" style=\"display:none\">\u003c/div>\u003csvg id=\"sheet\">\u003c/svg>\n\u003cdiv id=\"coverage\">\u003cb id=\"risk\">\u003c/b>\u003cp>เส้นประแดงวัดจากขอบ Unit • Tsuma 557 มม. ซ้าย–ขวา • Keta 281 มม. บน–ล่าง • พื้นแดงคือส่วนที่แผ่นปิดไม่ถึงภายใน Unit\u003c/p>\u003c/div>\u003c/article>\u003c/div>\n\u003csection id=\"materials\">\u003cdiv class=\"row\">\u003ch3 style=\"margin:0\" data-i=\"list\">รายการวัสดุ (BOM)\u003c/h3>\u003cspan class=\"end\" id=\"total\">\u003c/span>\u003c/div>\u003cbr>\u003ctable>\u003cthead>\u003ctr>\u003cth>Part ID\u003c/th>\u003cth>PP Board หนา 3 มม.\u003c/th>\u003cth>เต็มแผ่น\u003c/th>\u003cth>ตัดปลาย\u003c/th>\u003cth>รวม (แผ่น)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody id=\"bom\">\u003c/tbody>\u003c/table>\u003cdetails open id=\"detail\">\u003csummary>รายละเอียดการตัดรายแนว\u003c/summary>\u003ctable id=\"cuts\">\u003c/table>\u003c/details>\u003cp>ขอบบน–ล่างใช้ 408 มม. • ซ้าย–ขวา 612 มม. • แนวกลาง 817 มม. วางซ้อนกันที่จุดตัด ไม่หักเศษใช้ซ้ำระหว่างแนว\u003c/p>\u003c/section>\u003csection id=\"sewSection\">\u003ch3>แบบตัดผ้าใบคลุมทั้งผัง • หน่วย มม.\u003c/h3>\u003cdiv class=\"row\" style=\"flex-wrap:wrap\">\u003clabel style=\"max-width:210px\">เผื่อเย็บต่อขอบ (มม.)\u003cinput type=\"number\" id=\"seam\" min=\"1\" max=\"100\" value=\"20\" onchange=\"run()\">\u003c/label>\u003c/div>\u003cb id=\"fabric\">\u003c/b>\u003cp>ขยายแนวผ้าใบออกจากขอบ Unit ด้านละ 36 มม. รวมขอบเว้า • แยกชายข้างทุกด้านเพื่อเย็บประกบมุม • ระยะคลุมลงหลังเย็บ 120 มม. • ค่าเผื่อเริ่มต้น 20 มม. ต่อขอบ ใช้กับหัว ท้าย ขอบบน และพับชายล่าง\u003c/p>\u003cdiv id=\"sewView\">\u003c/div>\u003cdetails>\u003csummary>ตารางจับคู่มุม\u003c/summary>\u003ctable>\u003cthead>\u003ctr>\u003cth>ชิ้น\u003c/th>\u003cth>ยาวหลังเย็บ\u003c/th>\u003cth>ขนาดตัด\u003c/th>\u003cth>ต่อหัว\u003c/th>\u003cth>ต่อท้าย\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody id=\"pieces\">\u003c/tbody>\u003c/table>\u003c/details>\u003c/section>\u003c/main>\n\u003cdialog id=\"dlg\">\u003ch3>ครอปผังพื้น\u003c/h3>ลากกรอบให้ชิดขอบผังชั้นบนสุดเพียงชั้นเดียว ระบบจะหาเส้นตรงแนวนอนและแนวตั้ง\u003ccanvas id=\"cv\">\u003c/canvas>\u003cdiv class=\"row\">\u003cbutton onclick=\"cropOpen()\">เต็มรูป\u003c/button>\u003cbutton class=\"end\" onclick=\"$('dlg').close()\">ยกเลิก\u003c/button>\u003cbutton class=\"blue\" onclick=\"detect()\">ครอปและจัดวางอัตโนมัติ\u003c/button>\u003c/div>\u003c/dialog>\n\u003cdialog id=\"help\" aria-labelledby=\"helpTitle\">\n\u003cstyle id=\"helpCSS\">\n#help{width:min(760px,95vw);padding:0;color:#1b3353;background:white;font:15px/1.65 \"Segoe UI\",\"Noto Sans Thai\",Tahoma,sans-serif}#help .bar{background:#112945;color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0}#help h2{font-size:20px;margin:0}#help .bar button{background:#ffffff15;color:white;border:1px solid #ffffff44;border-radius:7px;padding:6px 14px;cursor:pointer}#how{padding:18px 22px}#how details{border-bottom:1px solid #dce5ef;padding:13px 0}#how summary{color:#174fb3;font-weight:650;cursor:pointer}#how p,#how li{font:inherit;color:#314963;margin:8px 0}#how ol{padding-left:24px}#how .tip{background:#edf5ff;padding:12px;border-radius:8px}#how input{padding:10px;width:100%;border:1px solid #bdcde3;font:inherit;border-radius:8px;box-sizing:border-box}body:has(#help[open]){overflow:hidden}#help[open]{max-height:90vh}#how strong{font:inherit;font-weight:bold;letter-spacing:0}\n@media(max-width:980px){header{flex-wrap:wrap}header .sep{display:none}header button{padding:7px;font-size:12px}}@media(max-width:650px){header .end{margin-left:0}header:after{content:\"\";flex-basis:100%;order:1}header button{order:2;flex:1;white-space:nowrap}header button svg{display:none}header{gap:4px}}\n\u003c/style>\n\u003cdiv class=\"bar\">\u003ch2 id=\"helpTitle\">BoardPlan • คู่มือการใช้งาน\u003c/h2>\u003cbutton onclick=\"$('help').close()\">ปิด ×\u003c/button>\u003c/div>\n\u003cdiv id=\"how\">\n\u003cinput type=\"search\" id=\"findHelp\" aria-label=\"ค้นหาในคู่มือ\" placeholder=\"ค้นหา เช่น ครอป ช่องแดง เผื่อเย็บ หรือ ZIP\" oninput=\"filterHelp()\">\n\u003cp class=\"tip\">เริ่มจากผังชั้นบนสุด → ตรวจรุ่นและช่องที่ตัดออก → ตรวจเส้นประแดง → ตรวจ BOM และแบบตัด → โหลดครบชุด\u003c/p>\n\u003cdiv id=\"emptyHelp\" hidden>ไม่พบหัวข้อ ลองใช้คำสั้นลงหรือล้างคำค้น\u003c/div>\n\u003cdetails id=\"intro\">\u003csummary>01　นำเข้ารูปและครอปผัง\u003c/summary>\n\u003col>\u003cli>เปิดแท็บ \u003cb>ผังวางแผ่น\u003c/b> เลือกไฟล์ PNG, JPG หรือ WebP ลากรูปมาวาง หรือกด Ctrl + V\u003c/li>\u003cli>ลากกรอบชิดเส้นนอกของชั้นบนสุดเพียงชั้นเดียว ให้เห็นขอบครบและรหัสอยู่ในช่อง เช่น 54U และ 54Sub แล้วกด \u003cb>ครอปและจัดวางอัตโนมัติ\u003c/b>\u003c/li>\u003cli>ตรวจรุ่นแต่ละคอลัมน์และ Full / Sub ของแต่ละแถว หากอ่านไม่ครบให้เลือกเฉพาะช่องที่ขาด ลองครอปใหม่ถ้าเส้นหายหรือจำนวนช่องผิด\u003c/li>\u003c/ol>\n\u003cp>เหมาะกับผังตารางแนวตรงที่ด้านยาวอยู่แนวนอนและมีรหัสชัดเจน ควรตรวจเทียบภาพเสมอ โดยเฉพาะช่องเว้า กากบาท และผังที่วาง Unit เหลื่อมกัน\u003c/p>\u003c/details>\n\u003cdetails>\u003csummary>02　สร้างผังเองและแก้ขนาด Unit\u003c/summary>\n\u003cp>กด \u003cb>สร้างผังจากขนาด Unit\u003c/b> เลือก Keta ตามรุ่น U36, U45, U47, U54, U59 หรือ U63 และ Tsuma แบบ Full 2,464 หรือ Sub 1,339 มม. ใส่จำนวนคอลัมน์และแถวแล้วสร้างผัง\u003c/p>\n\u003cp>กรณีกำหนดเอง ระบุขนาดรวมรอยต่อ 11 มม. ระหว่าง Unit แต่ละคู่ แนว X วัดจากซ้าย แนว Y วัดจากบนถึงกึ่งกลางรอยต่อ คั่นด้วยจุลภาค เช่น U45 สองตัวเรียงยาวได้ 9,439 มม. แนวกลางอยู่ที่ 4,719.5 มม. ให้พิมพ์ 4719.5 โดยไม่ใส่เครื่องหมายหลักพัน\u003c/p>\u003c/details>\n\u003cdetails>\u003csummary>03　ตรวจเลข Unit และช่องที่ไม่คิดวัสดุ\u003c/summary>\n\u003cp>BA หมายถึงระเบียง ไม่คลุมแผ่นหรือผ้าใบ ตรวจช่อง BA ก่อนส่งต่อ หากอ่านผิดให้ตัดช่องนั้นออกด้วยตนเอง เลขเริ่มซ้ายบน นับลงจนสุดแล้วกลับขึ้นต้นคอลัมน์ถัดไป กดช่อง ✓ เพื่อเปลี่ยนเป็น × สำหรับ Unit กากบาทหรือช่องว่าง กดซ้ำเพื่อคืนค่า เลขช่องอื่นคงเดิม เลือกชั้นล่างจะได้ยอดศูนย์\u003c/p>\n\u003cp>ตัวอย่าง U54 มี 3 คอลัมน์ 6 แถว ช่องเว้าล่างกลางคือ Unit 12 เมื่อตัดออกเหลือ 17 Unit รวม 3 Sub และ 14 Full ขนาด 16,864 × 13,714 มม.\u003c/p>\u003c/details>\n\u003cdetails>\u003csummary>04　อ่านเส้นประแดง Offset และแก้ช่องแดง\u003c/summary>\n\u003cp>\u003csvg width=\"66\" height=\"14\">\u003cpath d=\"M0 7H66\" stroke=\"#e43b43\" stroke-width=\"3\" stroke-dasharray=\"9 5\"/>\u003c/svg> เส้นประแดงคือแนวเป้าหมาย วัดเข้าไปจากขอบจริงของ Unit ด้าน Tsuma 557 มม. และ Keta 281 มม. รอยต่อ 11 มม. คิดแยก\u003c/p>\n\u003cp>\u003csvg width=\"66\" height=\"14\">\u003crect width=\"66\" height=\"14\" fill=\"#ff4248\" opacity=\".7\"/>\u003c/svg> แถบแดงคือพื้นที่ภายใน Unit ที่แผ่นยังปิดไม่ถึง ลองเลือก \u003cb>หมุน 90°\u003c/b> เพื่อให้ด้านยาว 1,300 มม. พาดข้ามรอยต่อ Tsuma 1,125 มม. แล้วตรวจสถานะอีกครั้ง\u003c/p>\n\u003cp>ผัง U54 ตัวอย่างใช้ 130 แผ่นเมื่อวางตามแนวเดิม หรือ 140 แผ่นเมื่อหมุนปิดช่องแดง คำว่า “ปิดครบ” ตรวจเฉพาะพื้นที่ตามแบบภายใน Unit ควรตรวจรอยต่อและระยะจริงก่อนติดตั้ง\u003c/p>\u003c/details>\n\u003cdetails id=\"materialsHelp\">\u003csummary>05　ตรวจรายการวัสดุ BOM และการตัด\u003c/summary>\n\u003cp>สีฟ้า AAEC10220 กว้าง 817 มม. สำหรับแนวกลาง สีส้ม AAEC10250 กว้าง 408 มม. สำหรับขอบบนและล่าง สีม่วง AAEC10260 กว้าง 612 มม. สำหรับขอบซ้ายและขวา ทุกแผ่นยาว 1,300 มม. หนา 3 มม.\u003c/p>\n\u003cp>ตรวจแผ่นเต็มและแผ่นตัดปลายรายแนว รายการหมุนใช้ช่วง 817 มม. ยอดรวมยังไม่หักเศษที่อาจใช้ซ้ำ กด \u003cb>Excel\u003c/b> เพื่อรับไฟล์ .xlsx พร้อมสูตรและตารางแยกชีต หรือกด CSV สำหรับข้อมูลดิบ\u003c/p>\u003c/details>\n\u003cdetails id=\"fabricHelp\">\u003csummary>06　อ่านแบบตัดผ้าใบและเผื่อเย็บมุม\u003c/summary>\n\u003cp>ชิ้น A คือผืนบน ขยายจากแนว Unit ด้านละ 36 มม. รวมขอบเว้า ชิ้น B คือชายข้างที่ต้องคลุมลง 120 มม. หลังเย็บ ใช้เลข B บนผังเทียบคู่หัวและท้ายในตาราง\u003c/p>\n\u003cp>ค่าเริ่มต้นเผื่อเย็บ 20 มม. ต่อขอบ ชาย B จึงกว้างตัด 160 มม. และยาวเพิ่ม 40 มม. เมื่อแก้ค่าเผื่อให้กดออกจากช่องแล้วตรวจขนาดใหม่ สีส้มคือแนวตัด เส้นประฟ้าคือแนวเย็บ\u003c/p>\n\u003cp>ใช้ตัวเลขกำกับก่อนตัด ตรวจหน้ากว้างม้วน ตะเข็บต่อผืนบน วัสดุเสริมมุม และวิธีซีลตามวัสดุจริงแยกต่างหาก\u003c/p>\u003c/details>\n\u003cdetails>\u003csummary>07　โหลดครบชุด ZIP และส่งต่องาน\u003c/summary>\n\u003cp>กด \u003cb>โหลดครบชุด\u003c/b> เพื่อเก็บผังปัจจุบัน ส่ง ZIP ให้ผู้รับแตกไฟล์ก่อนเปิด \u003cb>BoardPlan.html\u003c/b> ด้วย Chrome หรือ Edge ผู้รับแก้ไขต่อและดาวน์โหลดชุดใหม่ได้ คู่มือเปิดแยกได้จาก Guide.html\u003c/p>\n\u003cp>ชุดนี้ไม่แนบภาพต้นฉบับ หากต้องครอปใหม่ให้ใช้ภาพเดิมอีกครั้ง ตรวจ House_ID, Unit และ Position ที่ปุ่ม AAEC · LLT ก่อนโหลดชุด ไฟล์ lltfileup.csv มีเฉพาะแผ่น AAEC เปิดผ่านการนำเข้าข้อมูลแบบข้อความเพื่อรักษาเลขศูนย์หน้า Unit ในชุดมี PDF รวมผัง BOM และแบบเย็บ พร้อม Excel 6 ชีต เลือกโหลดไฟล์เดี่ยวได้จากแถบดาวน์โหลดด้านบน\u003c/p>\n\u003cp>ควรโหลดชุดเก็บไว้ก่อนรีเฟรช ปิดหน้า เปลี่ยนตัวอย่าง หรือนำเข้าผังใหม่ เพราะเว็บไม่บันทึกการเปลี่ยนแปลงไว้บนเซิร์ฟเวอร์\u003c/p>\u003c/details>\n\u003c/div>\u003c/dialog>\n\n\u003cdialog id=\"lltBox\" style=\"max-width:96vw;width:900px\">\u003cdiv class=\"row\">\u003ch3>AAEC • lltfileup.csv\u003c/h3>\u003cbutton class=\"end\" onclick=\"$('lltBox').close()\">ปิด ×\u003c/button>\u003c/div>\n\u003cp>ตรวจรหัสบ้านและการลง Unit ก่อนนำเข้า • ไฟล์นี้มีเฉพาะ AAEC ตามผังปัจจุบัน • Method, Place และ Station เว้นว่างตามตัวอย่าง\u003c/p>\u003cbr>\n\u003cdiv class=\"row\" style=\"flex-wrap:wrap\" oninput=\"upPreview()\">\n\u003clabel style=\"min-width:145px\">House_ID\u003cinput id=\"houseID\" value=\"DEMO001\" maxlength=\"40\">\u003c/label>\n\u003clabel style=\"min-width:145px\">ลงจำนวนที่\u003cselect id=\"assign\">\u003coption value=\"00\">รวม Unit 00\u003c/option>\u003c/select>\u003c/label>\n\u003clabel style=\"min-width:145px\">Position\u003cinput id=\"partPlace\" value=\"Installation\" readonly>\u003c/label>\u003c/div>\n\u003cp>รวมทั้งบ้านที่ Unit 00 • หนึ่งแถวต่อรหัส AAEC • Position ใช้ Installation\u003c/p>\n\u003cdiv style=\"overflow:auto;max-height:40vh;margin:16px 0\">\u003ctable id=\"lltdata\">\u003c/table>\u003c/div>\n\u003cdiv class=\"row\">\u003cb id=\"lltsum\">\u003c/b>\u003cbutton class=\"blue end\" onclick=\"lltSave()\">โหลด lltfileup.csv\u003c/button>\u003c/div>\u003c/dialog>",programText=document.currentScript?.textContent;
+
+const $=id=>document.getElementById(id),icons={grid:'M3 3h18v18H3zM12 3v18M3 12h18',sew:'M3 5h18v14H3zM7 5v5m5-5v3m5-3v5M7 19v-3m10 3v-3',up:'M4 15v5h16v-5M12 16V3m-6 6 6-6 6 6',down:'M4 16v5h16v-5M12 3v13m-6-6 6 6 6-6',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',pic:'M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z',list:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',sliders:'M3 7h6m4 0h8M3 17h10m4 0h4M9 5h4v4H9zM13 15h4v4h-4z',magic:'M3 18 16 5l3 3L6 21zM12 9l3 3M6 2v6M3 5h6m10 10v6m-3-3h6',print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z'};
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24"><path d="'+icons[e.dataset.i]+'"/></svg>'))
+const parts=[[817,'AAEC10220','#51d7ef','#006378'],[408,'AAEC10250','#fbb965','#944b00'],[612,'AAEC10260','#b9a1ff','#633cb7']],plan=$('plan'),cv=$('cv'),ctx=cv.getContext('2d');
+let W,H,X,Y,rows=[],boards=[],photo='',img,box,origin,z=1,dx=0,dy=0,drag,ratios;
+function parse(id,max){
+let s=$(id).value.trim(),a=s?s.split(/[,，\s]+/).map(Number):[];
+if(a.length>40||a.some(n=>!Number.isInteger(n*2)||n<1||n>=max)||new Set(a).size!==a.length)throw Error('ระยะภายในระบุได้ทีละ 0.5 มม. ต้องไม่ซ้ำและอยู่ในขอบผัง')
+return a.sort((a,b)=>a-b)}
+let pixels=null,mask=[],signature='',skipped=[],summary='';
+function crossed(x,y,u,v){
+if(!pixels)return false;
+let {data,width:w,height:h}=pixels;
+let l=x*w/W,t=y*h/H,a=(u-x)*w/W,b=(v-y)*h/H;
+if(Math.min(a,b)<10)return false;
+let lum=(i,j)=>{let p=4*(Math.max(0,Math.min(h-1,Math.round(j)))*w+Math.max(0,Math.min(w-1,Math.round(i))));return (data[p]+data[p+1]+data[p+2])/3}
+for(let arm=0;arm<4;arm++){
+let hits=0;
+for(let j=0;j<20;j++){
+let f=.09+j*.015,xx=l+a*(arm%2?1-f:f),yy=t+b*(arm<2?f:1-f);
+let d=Math.max(1,Math.round(b*.035)),hi=0,lo=255;
+for(let k=-d;k<=d;k++){let z=lum(xx,yy+k);hi=Math.max(hi,z);lo=Math.min(lo,z)}
+let p=lum(xx,yy+b*.09),q=lum(xx,yy-b*.09);
+if(Math.min(p,q)-lo>45||hi-Math.max(p,q)>45)hits++;
+}
+if(hits<12)return false
+}return true}
+const gap=11,half=gap/2;
+function axis(size,count){return {total:size*count+gap*(count-1),centers:Array.from({length:count-1},(_,i)=>(i+1)*(size+gap)-half).join(', ')}}
+let activeUnits=[];
+function preset(){$('autoPanel').hidden=true;$('manual').open=true;
+let a=+$('keta').value,b=+$('tsuma').value,m=+$('nx').value,n=+$('ny').value;
+if(!Number.isInteger(m)||!Number.isInteger(n)||m<1||n<1||m>15||n>30)return alert('ระบุจำนวนเต็ม 1–15 คอลัมน์ และ 1–30 แถว')
+photo='';special=null;pixels=null;signature='';ratios=null;$('recrop').classList.add('hide');$('bgLabel').classList.add('hide');
+$('floor').value='ชั้นบนสุด • '+$('keta').selectedOptions[0].text.split(' ')[0]+' '+(b===1339?'Sub':'Full')+' • '+m+' × '+n;
+let ax=axis(a,m),ay=axis(b,n);
+$('w').value=ax.total;$('h').value=ay.total;
+$('xs').value=ax.centers;$('ys').value=ay.centers;$('scope').value='top';run(true)
+}
+function modelName(w,h){
+ let k=Object.keys(unitDB).find(key=>unitDB[key]===w);
+ return k?'U'+k+(h===1339?' Sub':h===2464?'':' × '+h):w+' × '+h
+}
+function detectedBA(c,r){
+ if(!pixels||!ratios)return false;
+ let xs=[0,...ratios[0],1],ys=[0,...ratios[1],1];
+ if(xs.length!==X.length+2||ys.length!==Y.length+2)return false;
+ let z=recognizeCell(pixels,Math.round(xs[c]*pixels.width),Math.round(ys[r]*pixels.height),Math.round(xs[c+1]*pixels.width),Math.round(ys[r+1]*pixels.height));
+ return z&&z[1]>=2
+}
+function openEdge(c,r,xx,yy){
+ if(!pixels)return false;
+ let {width:w,height:h,data}=pixels;
+ function edge(v,a,b,end){
+ let n=v?w:h,m=v?h:w,base=0,ink=0;
+ for(let i=0;i<40;i++){
+ let q=Math.min(m-1,Math.floor((a+(b-a)*(.12+.76*i/39))*m)),mx=0,mn=255;
+ for(let k=0;k<Math.max(7,Math.ceil(n*.035));k++){
+ let p=end?n-1-k:k,j=4*(v?q*w+p:p*w+q),z=(data[j]+data[j+1]+data[j+2])/3;
+ mx=Math.max(mx,z);mn=Math.min(mn,z)}
+ if(mx-mn>70)ink++;
+ }
+ return ink/40
+ }
+ let a=xx[c]/W,b=xx[c+1]/W,t=yy[r]/H,u=yy[r+1]/H;
+ function missing(v,start,end,side){
+ if(edge(v,start,end,side)>.18)return false;
+ let ar=v?yy:xx,L=v?H:W;
+ return ar.slice(1).some((x,i)=>edge(v,ar[i]/L,x/L,side)>.72)
+ }
+ return (!r&&missing(false,a,b,false))||(r===yy.length-2&&missing(false,a,b,true))||(!c&&missing(true,t,u,false))||(c===xx.length-2&&missing(true,t,u,true))
+}
+let edges=[],voids=[],panels=[],fabric=[],netBox=[],bad=false;
+const drop=120,tx=557,ky=281;
+function checkPP(){
+ voids=[];bad=false;
+ for(let [id,x,y,w,h] of activeUnits){
+  if(w<=2*tx||h<=2*ky){bad=true;continue}
+  let strips=[[x,y,tx,h],[x+w-tx,y,tx,h],[x+tx,y,w-2*tx,ky],[x+tx,y+h-ky,w-2*tx,ky]];
+  for(let [,a,b,u,v] of boards){
+   if(a>=x+w||a+u<=x||b>=y+h||b+v<=y)continue;
+   let next=[];
+   for(let [i,j,p,q] of strips){
+    let l=Math.max(i,a),t=Math.max(j,b),r=Math.min(i+p,a+u),d=Math.min(j+q,b+v);
+    if(l>=r||t>=d){next.push([i,j,p,q]);continue}
+    if(l>i)next.push([i,j,l-i,q]);if(r<i+p)next.push([r,j,i+p-r,q]);
+    if(t>j)next.push([l,j,r-l,t-j]);if(d<j+q)next.push([l,d,r-l,j+q-d]);
+   }strips=next;if(!strips.length)break
+  }
+  voids.push(...strips)
+ }
+ let turnedCount=boards.filter(q=>q[8]===817).length;
+ $('rotInfo').textContent=turnedCount?'หมุน '+turnedCount+' แผ่น • พาด 1,300 มม. คร่อมระยะ 1,125 มม. เกินเส้นแดงด้านละ 87.5 มม.':boards.some(q=>q[0]===0&&q[5])?'พาด 817 มม. ขาดด้านละ 154 มม.':'ไม่มีรอยต่อกลาง Tsuma';
+ let lost=voids.reduce((s,[x,y,w,h])=>s+w*h,0)/1e6;
+ $('risk').textContent=bad?'ระยะ Offset เกินขนาด Unit':!activeUnits.length?'ไม่มี Unit':lost?'แผ่นปิดไม่ถึงเส้นแดง • ขาด '+lost.toFixed(3)+' ตร.ม. ภายใน Unit':'ปิดถึงเส้นแดงภายใน Unit ครบ';
+ panels=[];fabric=[];
+ if(!edges.length){$('sewView').innerHTML='';$('fabric').textContent='ไม่มีพื้นที่คลุม';$('pieces').innerHTML='';return}
+ let minX=Math.min(...activeUnits.map(a=>a[1])),minY=Math.min(...activeUnits.map(a=>a[2])),maxX=Math.max(...activeUnits.map(a=>a[1]+a[3])),maxY=Math.max(...activeUnits.map(a=>a[2]+a[4]));
+ netBox=[minX,minY,maxX,maxY];
+ for(let [v,r,l,h,sign] of edges){
+ let extra=!v&&r!==minY&&r!==maxY;
+ if(extra)panels.push([l,r,h-l,sign]);
+ fabric.push([v,r,l,h,sign,extra])
+ }
+ updateSew()
+}
+function offsetSVG(){
+ let s='<text x="'+(W/2)+'" y="'+(-Math.max(W,H)*.088)+'" text-anchor="middle" fill="#ee3434" font-family="Arial" font-size="'+Math.max(W,H)/82+'">TSUMA 557   /   KETA 281   /   GAP 11 mm</text>';
+ for(let [x,y,w,h] of voids)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#ff4248" opacity=".65"/>';
+ for(let [id,x,y,w,h] of activeUnits)if(w>1114&&h>562)s+='<rect x="'+(x+557)+'" y="'+(y+281)+'" width="'+(w-1114)+'" height="'+(h-562)+'" stroke="#fb3039" stroke-width="24" stroke-dasharray="130 68" fill="none"><title>Unit '+id+' • '+(w-1114)+' × '+(h-562)+' mm</title></rect>';
+ return s
+}
+const overhang=36;
+function sewing(){
+ let s=Number($('seam').value||20);
+ if(!(s>=1&&s<=100))throw Error('ระบุระยะเผื่อเย็บ 1–100 มม.');
+ let [a,b,c,d]=netBox;
+ let corners=new Map();
+ function corner(x,y){let k=x+','+y;if(!corners.has(k))corners.set(k,{x,y,ids:[]});return corners.get(k)}
+ let sides=edges.map(([v,r,l,h,sign],i)=>{
+ let p=v?corner(r,l):corner(l,r),q=v?corner(r,h):corner(h,r);
+ for(let z of [p,q]){if(v)z.dx=sign;else z.dy=sign;z.ids.push('B'+(i+1))}
+ return {p,q,v,sign,len:h-l,id:'B'+(i+1)}
+ });
+ let nodes=[...corners.values()],valid=nodes.every(z=>z.dx&&z.dy&&z.ids.length===2)&&sides.every(t=>t.len>2*s);
+ if(valid){
+for(let z of nodes){z.x+=z.dx*overhang;z.y+=z.dy*overhang}
+for(let t of sides){t.len=t.v?t.q.y-t.p.y:t.q.x-t.p.x;if(t.len<=2*s)valid=false}
+}
+return {s,sides,nodes,valid,width:c-a+2*(s+overhang),height:d-b+2*(s+overhang)}
+}
+function updateSew(){
+ $('sewView').innerHTML='';
+ if(!fabric.length)return;
+ let {s,sides,nodes,valid,width,height}=sewing();
+ $('fabric').textContent=valid?'A • กรอบตัดผืนบน '+width+' × '+height+' มม.   |   B • ชายข้าง '+sides.length+' ชิ้น   |   เย็บ '+nodes.length+' มุม':'ตรวจแนวขอบและมุมก่อนสร้างแบบตัด';
+ $('pieces').innerHTML=sides.map(t=>'<tr><td>'+t.id+'</td><td>'+t.len+'</td><td>'+(t.len+2*s)+' × '+(120+2*s)+'</td><td>'+t.p.ids.filter(i=>i!==t.id).join('/')+'</td><td>'+t.q.ids.filter(i=>i!==t.id).join('/')+'</td></tr>').join('');
+ if(valid)$('sewView').innerHTML=sewSVG()
+}
+function tarpSVG(light){
+ if(!fabric.length)return '';
+ let {s,sides,valid}=sewing();if(!valid)return '';
+ let f=Math.max(W,H)/42,out='',tags='',ink=light?'#163450':'#e6f1ff';
+ for(let [,x,y,w,h] of activeUnits)out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(light?'#eef5fc':'#193451')+'"/>';
+ for(let {p,q,id,v,len,sign} of sides){
+ out+='<path d="M'+(p.x-p.dx*overhang)+' '+(p.y-p.dy*overhang)+'L'+(q.x-q.dx*overhang)+' '+(q.y-q.dy*overhang)+'" stroke="#8596ac" stroke-width="9" fill="none"/>';
+ out+='<path d="M'+(p.x+p.dx*s)+' '+(p.y+p.dy*s)+'L'+(q.x+q.dx*s)+' '+(q.y+q.dy*s)+'" fill="none" stroke="#ee6037" stroke-width="12"/><path d="M'+p.x+' '+p.y+'L'+q.x+' '+q.y+'" fill="none" stroke="#028ca2" stroke-width="12" stroke-dasharray="65 35"/>';
+ let x=(p.x+q.x)/2-(v?sign*f*1.22:0),y=(p.y+q.y)/2-(v?0:sign*f*1.22);
+ tags+='<text transform="translate('+x+' '+y+') rotate('+(v?-90:0)+')" text-anchor="middle" font-size="'+Math.min(f*.85,len/6)+'" fill="'+ink+'">'+id+' · '+len+'</text>'
+ }
+ return '<g font-family="Arial,sans-serif">'+out+tags+'</g>'
+}
+function sewSVG(){
+ let {s,sides,width,height}=sewing(),ht=Math.max(1020,570+sides.length*43),k=Math.min(735/W,524/H),a=65+(735-W*k)/2,b=175+(524-H*k)/2;
+ let z='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 '+ht+'" width="1440" height="'+ht+'" style="width:100%;height:auto" font-family="Arial, Noto Sans Thai, sans-serif" fill="#18304a"><rect width="1440" height="'+ht+'" fill="white"/>';
+ function text(x,y,t,n=20,color='#18304a',weight=400){z+='<text x="'+x+'" y="'+y+'" font-weight="'+weight+'" font-size="'+n+'" fill="'+color+'">'+t+'</text>'}
+ function box(x,y,w,h,c){z+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+ box(0,0,1440,80,'#152e4d');text(38,52,'BoardPlan    /    แบบตัดและเย็บผ้าใบ',32,'white',700);text(945,49,'หน่วย มม.   •   ใช้ตัวเลขกำกับ   •   ไม่ตามมาตราส่วน',20,'white')
+ text(40,125,'A   ผืนบน   •   กรอบตัด '+width+' × '+height,26,'#124374',700);
+ text(40,155,'ขนาดหลังเย็บ '+(width-2*s)+' × '+(height-2*s)+'   |   ขยายจากแนว Unit ด้านละ 36 มม. รวมช่องเว้า',18);
+ z+='<g transform="translate('+a+' '+b+') scale('+k+')">'+tarpSVG(true)+'</g>';
+ let recess=sides.find(t=>!t.v&&t.sign===1&&t.p.y<netBox[3]&&t.p.dx===1&&t.q.dx===-1);
+ if(recess&&sides.length===8){
+ let mid=a+(recess.p.x+recess.q.x)*k/2;
+ z+='<text text-anchor="middle" x="'+mid+'" y="'+(b+recess.p.y*k+42)+'" font-size="16" fill="#a8411b">เว้าตัด '+(recess.len-2*s)+' × '+(netBox[3]+overhang-recess.p.y)+'</text>'
+ }
+ text(40,731,'━   ตัดนอกแนวเย็บ '+s+' ทุกด้าน',19,'#cd5028',700);text(444,731,'┄   แนวเย็บผืนบนกับชายข้าง',19,'#007d90',700);
+ text(850,125,'B   ชายข้าง • ตัดอย่างละ 1 ชิ้น',25,'#124374',700);
+ box(846,144,550,40,'#dcebf8');['ชิ้น','หลังเย็บ','ขนาดตัด','ต่อหัว / ท้าย'].forEach((t,i)=>text([858,930,1058,1250][i],171,t,18));
+ sides.forEach(({id,len,p,q},i)=>{let y=213+43*i;if(i%2)box(846,y-27,550,42,'#f0f5fa');
+ [id,len+' × 120',(len+2*s)+' × '+(120+2*s),[p,q].map(t=>t.ids.find(v=>v!==id)).join(' / ')].forEach((t,j)=>text([858,930,1058,1250][j],y,t,18))})
+ let y=227+sides.length*43;
+ text(852,y,'หัว → ท้าย   แนวนอนซ้ายไปขวา • แนวตั้งบนลงล่าง',18);
+ text(852,y+40,'เย็บมุม',22,'#124374',700);
+ text(852,y+74,'ประกบปลาย B ตามคู่ในตาราง เย็บห่างริม '+s+' ทั้งสองชิ้น',18);
+ text(852,y+107,'ประกบขอบบน B กับ A ตรงแนวเย็บ แล้วพับชายล่าง '+s,18);
+ text(852,y+140,'มุมเว้าให้บากเฉพาะส่วนเผื่อก่อนถึงแนวเย็บและเสริมมุม',18);
+ text(852,y+173,'ตรวจสอบการซีลตะเข็บและระยะทาบตามวัสดุจริง',18);
+ text(40,787,'รายละเอียด B   •   ความยาวตัด = ความยาวหลังเย็บ + '+(2*s),22,'#124374',700);
+ box(44,816,420,126,'#ffe4cd');box(79,841,350,76,'#e2f5f8');
+ z+='<rect x="44" y="816" width="420" height="126" fill="none" stroke="#e45c2b" stroke-width="2"/><rect x="79" y="841" width="350" height="76" fill="none" stroke="#007d90" stroke-dasharray="7 4" stroke-width="2"/>';
+ text(49,884,s,15);text(433,884,s,15);text(168,886,'คลุมลงจริง 120',20);text(482,835,'เผื่อต่อผืนบน '+s,18);text(482,884,'กว้างตัด '+(120+2*s),20);text(482,936,'เผื่อพับชาย '+s,18);
+ text(40,ht-28,'ยังไม่รวมการแบ่งหน้าม้วน รอยต่อภายในผืน A และวัสดุเสริมมุม • ตรวจขนาดจริงก่อนตัด',18,'#945208');
+ return z+'</svg>'
+}
+function exportNet(){
+ if(run()&&fabric.length&&sewing().valid)download('BoardPlan-Sew.svg',sewSVG(),'image/svg+xml')
+}
+function layout(){edges=[];
+rows=[];boards=[];
+function line(name,k,v,x,y,L){
+let turned=k===0&&v&&$('rotate').value!=='normal',step=turned?817:1300,b=turned?1300:parts[k][0];
+if(turned){x-=(1300-817)/2;if(x<0||x+b>W)throw Error('แนวหมุนเลยขอบผัง กรุณาตรวจระยะ Unit')}
+let n=Math.ceil(L/step),tail=L%step;
+rows.push([name,parts[k][1],L,n-!!tail,tail,n,turned?'90°':'0°',step,b]);
+for(let i=0;i<n;i++){let len=Math.min(step,L-i*step);boards.push([k,x+(v?0:i*step),y+(v?i*step:0),v?b:len,v?len:b,v,name,len,step])}}
+let xx=[0,...X,W],yy=[0,...Y,H],m=xx.length-1,n=yy.length-1,top=$('scope').value==='top',sig=JSON.stringify([W,H,X,Y]);
+const left=(a,i)=>a[i]+(i?half:0),right=(a,i)=>a[i]-(i<a.length-1?half:0);
+for(let a of [xx,yy])if(a.slice(1).some((_,i)=>right(a,i+1)<=left(a,i)))throw Error('ระยะระหว่างแนวต้องมากกว่าความกว้างรอยต่อ')
+if(special&&(special.xs.at(-1)-gap!==W||special.ys.at(-1)-gap!==H||special.xs.length!==xx.length||special.ys.length!==yy.length||X.some((v,i)=>v!==special.xs[i+1]-half)||Y.some((v,i)=>v!==special.ys[i+1]-half)))throw Error('ผัง BA ใช้แนวเฉพาะแต่ละคอลัมน์ กรุณาครอปใหม่หรือสร้างผังใหม่')
+let at=(r,c)=>special?.items.find(t=>t.c===c&&t.y<=yy[r]+half&&t.end>yy[r]+half);
+if(sig!==signature){signature=sig;mask=special?special.items.map(t=>t.ba):Array.from({length:m*n},(_,i)=>{let c=i%m,r=Math.floor(i/m);return detectedBA(c,r)||openEdge(c,r,xx,yy)||crossed(xx[c],yy[r],xx[c+1],yy[r+1])})}
+const on=(r,c)=>top&&c>=0&&c<m&&r>=0&&r<n&&(special?(!!at(r,c)&&!at(r,c).ba&&!mask[at(r,c).id-1]):!mask[r*m+c]);
+activeUnits=[];skipped=[];let el=$('units');el.style.gridTemplateColumns='repeat('+m+',minmax(36px,1fr))';el.replaceChildren();
+if(special){
+for(let t of special.items){
+ let btn=document.createElement('button'),i=t.id-1,off=t.ba||mask[i]||!top;
+ btn.style.gridColumn=String(t.c+1);btn.style.gridRow=(special.ys.indexOf(t.y)+1)+' / '+(special.ys.indexOf(t.end)+1);
+ btn.disabled=t.ba||!top;btn.className=off?'off':'';btn.textContent=t.ba?'BA':(off?'× ':'✓ ')+t.id;btn.title=t.name;
+ btn.onclick=()=>{mask[i]=!mask[i];run()};el.append(btn);
+ if(!off)activeUnits.push([t.id,left(xx,t.c),t.y,right(xx,t.c+1)-left(xx,t.c),t.end-t.y-gap]);
+ else skipped.push([left(xx,t.c),t.y,right(xx,t.c+1),t.end-gap,t.id,t.ba?t.name:''])
+}
+}else mask.forEach((val,i)=>{let c=i%m,r=Math.floor(i/m),unitNo=c*n+r+1,off=!on(r,c),btn=document.createElement('button');btn.className=off?'off':'';btn.disabled=!top;btn.textContent=(off?'× ':'✓ ')+unitNo;btn.title='Unit '+unitNo+' • แถว '+(r+1)+' คอลัมน์ '+(c+1);btn.title+=' • '+modelName(right(xx,c+1)-left(xx,c),right(yy,r+1)-left(yy,r));btn.onclick=()=>{mask[i]=!val;run()};el.append(btn);if(!off)activeUnits.push([unitNo,left(xx,c),left(yy,r),right(xx,c+1)-left(xx,c),right(yy,r+1)-left(yy,r)]);if(off)skipped.push([xx[c],yy[r],xx[c+1],yy[r+1],unitNo])});
+activeUnits.sort((a,b)=>a[0]-b[0]);skipped.sort((a,b)=>a[4]-b[4]);
+summary=(top?'ชั้นบนสุด':'ชั้นล่าง')+' • คิด '+activeUnits.length+' จาก '+mask.length+' Unit • รอยต่อ 11 มม.';$('status').textContent=summary;
+for(let v of [false,true]){
+let across=v?yy:xx,along=v?xx:yy;
+for(let i=0;i<along.length;i++){
+let start=0,prev='';
+for(let j=0;j<across.length;j++){
+let before=v?on(j,i-1):on(i-1,j),after=v?on(j,i):on(i,j);
+let type=before&&after&&special&&!v&&at(i-1,j)===at(i,j)?'':before&&after?'mid':before?'end':after?'start':'';
+if(type===prev)continue;
+if(prev){
+let k=prev==='mid'?0:v?2:1,ref=k===0?along[i]:prev==='end'?right(along,i):left(along,i),offset=ref-(k===0?408.5:prev==='end'?parts[k][0]:0);
+let lo=left(across,start),hi=right(across,j);
+function continuing(jj){return v?(on(jj,i-1)||on(jj,i)):(on(i-1,jj)||on(i,jj))}
+if(continuing(start-1))lo=k?right(across,start):left(across,start);else if(!v)lo+=612;else if(!k)lo+=408;
+if(continuing(j))hi=k?left(across,j):right(across,j);else if(!v)hi-=612;else if(!k)hi-=408;
+if(v&&k){if(continuing(start-1))lo=left(across,start);if(continuing(j))hi=right(across,j)}
+if(hi<=lo)throw Error('ช่วง Unit แคบเกินวางแผ่น กรุณาตรวจแนว')
+if(k)edges.push([v,ref,v?lo-(continuing(start-1)?gap:0):lo-(continuing(start-1)?0:612),v?hi+(continuing(j)?gap:0):hi+(continuing(j)?0:612),prev==='end'?1:-1]);
+if(special&&v&&k){if(continuing(start-1))lo-=gap;if(continuing(j))hi+=gap}
+let name=(v?'X':'Y')+' = '+ref+' ('+lo+'–'+hi+')';
+line(name,k,v,v?offset:lo,v?lo:offset,hi-lo)
+}
+prev=type;start=j
+}}}
+}
+function totals(){return parts.map(([a,b,c])=>{let t=boards.filter(q=>q[0]===parts.findIndex(p=>p[1]===b)),n=t.filter(q=>q[7]===q[8]).length;return [b,'1300 × '+a+' มม.',n,t.length-n,t.length]})}
+function page(id){
+ document.body.dataset.page=id;
+ for(let key of ['planTab','bomTab','sewTab'])$(key).setAttribute('aria-pressed',key===id);
+}
+function report(ok){
+ let good=ok&&activeUnits.length&&!bad&&!voids.length;
+ let figures=[['Unit ที่ใช้',activeUnits.length,'Unit','M3 3h18v18H3zM3 12h18M12 3v18'],['ขนาดรวม',Number(W).toLocaleString('en-US')+' × '+Number(H).toLocaleString('en-US'),'มม.','M3 3v18h18v-5H8V3zM3 8h3M3 12h3M12 16v3M16 16v3'],['ฟิวเจอร์บอร์ด',boards.length,'แผ่น','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'],['การปิดคลุม',good?'ปิดครบ':activeUnits.length?'ตรวจสอบ':'ไม่มี Unit','','M12 2l9 4v6q-1 7-9 10-8-3-9-10V6zM8 12l3 3 5-6']];
+ $('metrics').innerHTML=figures.map(([title,value,unit,path],i)=>'<div class="metric '+(i===3?(good?'pass':'warn'):'')+'"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg><div><small>'+title+'</small><div class="value">'+(ok?value:'—')+' <small>'+(ok?unit:'')+'</small></div></div></div>').join('');
+ $('coverage').className=good?'pass':'warn'
+}
+function run(reset=false){
+try{
+let w=+$('w').value,h=+$('h').value;if(![w,h].every(n=>Number.isInteger(n)&&n>=1339&&n<=100000))throw Error('ใส่ขนาดจริง 1,339–100,000 มม. ทั้งสองด้าน')
+let x=parse('xs',w),y=parse('ys',h);
+if(x.some(n=>n<409||n>w-409)||y.some(n=>n<409||n>h-409))throw Error('แนวในใกล้ขอบเกินไป ต้องห่างอย่างน้อย 409 มม.')
+W=w;H=h;X=x;Y=y;layout();checkPP();$('title').textContent=$('floor').value||'ผังพื้น';
+$('note').textContent=special?'เว้นระเบียง '+special.items.filter(t=>t.ba).map(t=>t.name).join(' และ ')+' • ตรวจรุ่นและแนวจริงก่อนส่งต่อ':photo?'ตรวจแนว กากบาท และช่องขอบเปิดจากภาพก่อนใช้จริง หากอ่านผิดให้กดแก้ที่ตาราง Unit':'';
+$('printName').textContent=$('title').textContent+' • '+summary;$('total').textContent='รวม '+boards.length+' แผ่น'
+$('bom').innerHTML=totals().map((r,i)=>'<tr><td><i style="background:'+parts[i][2]+'"></i>'+r.join('</td><td>')+'</td></tr>').join('')
+$('cuts').innerHTML=[['แนว','รหัส','ยาว (มม.)','เต็ม','ปลาย (มม.)','รวม','หมุน','ช่วงต่อแผ่น','กว้างข้ามแนว'],...rows].map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')
+if(reset)fit();else draw();report(true);return true
+}catch(e){report(false);$('rotInfo').textContent=$('sewView').innerHTML=$('fabric').textContent=$('risk').textContent=$('pieces').innerHTML='';$('total').textContent='—';$('bom').innerHTML=$('cuts').innerHTML=$('sheet').innerHTML=plan.innerHTML='';$('note').textContent=e.message;return false}}
+function view(net=$('tarp').checked){let m=Math.max(650,Math.max(W,H)*.105);return [-m,-m,W+2*m+(net?0:Math.max(W,H)*.256),H+2*m]}
+function svg(light){if($('tarp').checked)return tarpSVG(light);
+let f=Math.max(W,H)/65,c=light?'#324568':'#bacce2',s=!light&&photo&&$('bg').checked?'<image width="'+W+'" height="'+H+'" opacity=".45" preserveAspectRatio="none" href="'+photo+'"/>':''
+function label(x,y,t,size,col,rot=false){return '<text transform="translate('+x+' '+y+') rotate('+(rot?-90:0)+')" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="'+size+'" fill="'+col+'">'+t+'</text>'}
+function dim(a,b,v,d,t){let ah=Math.min(f*.9,(b-a)*.3),aw=ah*.34,p=Math.max(220,ah*.95);return '<g transform="'+(v?'matrix(0 1 1 0 0 0)':'')+'"><path stroke="'+c+'" stroke-width="16" d="M'+(a+ah*.8)+' '+d+'H'+(b-ah*.8)+'M'+a+' '+(d-p)+'v'+(p*2)+'M'+b+' '+(d-p)+'v'+(p*2)+'"/><path fill="'+c+'" d="M'+a+' '+d+'L'+(a+ah)+' '+(d-aw)+'L'+(a+ah)+' '+(d+aw)+'ZM'+b+' '+d+'L'+(b-ah)+' '+(d-aw)+'L'+(b-ah)+' '+(d+aw)+'Z"/></g>'+label(v?d-f*.95:(a+b)/2,v?(a+b)/2:d-f*.95,t,Math.min(f*1.2,(b-a)/3.08),c,v)}
+for(let [id,x,y,w,h] of activeUnits)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+c+'" stroke-width="6" stroke-dasharray="50 40" fill="none" opacity=".65"><title>Unit '+id+' • '+w+' × '+h+' mm</title></rect>'
+for(let [x,y,u,v,id,ba] of skipped)if(ba)s+=label((x+u)/2,(y+v)/2,ba,Math.min(300,(v-y)*.2),c);else s+='<path d="M'+x+' '+y+'L'+u+' '+v+'M'+x+' '+v+'L'+u+' '+y+'" stroke="#ef6666" stroke-width="30" opacity=".8"/>'
+s+=dim(0,W,false,-f*3,W.toLocaleString('en-US')+' mm')+dim(0,H,true,-f*3,H.toLocaleString('en-US')+' mm')
+for(let [list,max,v,d] of [[X,W,false,H+f*3.9],[Y,H,true,W+f*3.9]]){let a=0;for(let b of [...list,max]){s+=dim(a,b,v,d,b-a);a=b}}
+for(let [k,x,y,w,h,v,n,l] of boards){let color=parts[k][light?3:2],id=parts[k][1];s+='<g><title>'+n+' · '+id+' · '+w+' × '+h+' mm</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+color+'" stroke-width="18" fill="'+color+'" fill-opacity="'+(light?.22:.32)+'"/>'
+s+='</g>'}
+let unit=Math.max(W,H)/65,lx=W+unit*7.4,ly=H/2-unit*8;
+s+='<g font-family="Arial,sans-serif"><rect x="'+lx+'" y="'+ly+'" width="'+unit*15+'" height="'+unit*16+'" rx="'+unit*.7+'" fill="'+(light?'#f4f7fb':'#1d304a')+'"/>';
+s+=label(lx+unit*7.5,ly+unit*1.8,'IM  /  PP BOARD',unit*1.16,c);
+parts.forEach(([size,code,dark,print],i)=>{
+let cy=ly+unit*(4.5+i*4.2),color=light?print:dark;
+s+='<rect x="'+(lx+unit)+'" y="'+(cy-unit*.65)+'" width="'+unit*1.8+'" height="'+unit*1.8+'" rx="'+unit*.25+'" fill="'+color+'"/>';
+s+=label(lx+unit*8.5,cy,code,unit*1.35,color)+label(lx+unit*8.5,cy+unit*1.57,'1300 × '+size+' mm',unit*1.03,c)
+});s+=label(lx+unit*7.5,ly+unit*17.5,boards.some(q=>q[8]===817)?'TSUMA 90°  /  1300':'TSUMA 0°  /  817',unit*1.13,c);s+='</g>';
+if($('offset').checked)s+=offsetSVG();
+if($('showU').checked)for(let [id,x,y,w,h] of activeUnits){
+ let title=modelName(w,h);
+ let size=Math.min(h*.21,w*.68/(title.length*.62),340);
+ s+='<g font-weight="bold"><title>Unit '+id+' • '+title+' • '+w+' × '+h+' mm</title>'+label(x+w/2,y+h/2,title,size,light?'#17375b':'#ffffff')+'</g>'
+}
+return s}
+function transform(){if(photo&&$("title").textContent==="รอขนาดจริง")return;let [x,y,w,h]=view();plan.setAttribute('viewBox',[x+w*(1-1/z)/2+dx,y+h*(1-1/z)/2+dy,w/z,h/z].join(' '));$('pct').textContent=Math.round(z*100)+'%'}
+function draw(){if(photo&&$("title").textContent==="รอขนาดจริง")return;plan.innerHTML=svg(false);$('sheet').setAttribute('viewBox',view().join(' '));$('sheet').innerHTML=svg(true);transform()}
+function fit(){z=1;dx=dy=0;draw()}
+function zoom(k){z=Math.max(1,Math.min(12,z*k));if(z===1)dx=dy=0;transform()}
+plan.onpointerdown=e=>{plan.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy]}
+plan.onpointermove=e=>{if(drag){let r=plan.getScreenCTM().a;dx=drag[2]-(e.clientX-drag[0])/r;dy=drag[3]-(e.clientY-drag[1])/r;transform()}}
+plan.onlostpointercapture=()=>drag=null;
+$('bg').onchange=draw
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csv(){if(run())download('BoardPlan-BOM.csv',csvText(),'text/csv;charset=utf-8')}
+function csvText(){return '\ufeff'+[['Floor',$('title').textContent,W,H],['Scope',summary],['Unit joint (mm)',gap],['Balcony',special?special.items.filter(t=>t.ba).map(t=>t.name).join(' / '):''],['Excluded units',skipped.map(t=>t[4]).join(' / ')],['Part ID','PP Board 3 mm','เต็ม','ตัด','รวม'],...totals(),['รวม','','','',boards.length],[],['แนว','Part ID','ความยาว mm','เต็ม','ความยาวปลาย mm','จำนวน','หมุน','ช่วงต่อแผ่น mm','กว้างข้ามแนว mm'],...rows,[],['Unit','ขนาด U','Keta (mm)','Tsuma (mm)'],...activeUnits.map(([id,x,y,w,h])=>[id,modelName(w,h),w,h])].map(r=>r.map(t=>'"'+String(t).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')}
+function saveSVG(){if(document.body?.dataset.page==='sewTab')return exportNet();if($('tarp').checked)return exportNet();if(run())download('BoardPlan.svg',boardText(),'image/svg+xml')}
+function boardText(){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+view()[2]/100+'mm" height="'+view()[3]/100+'mm" viewBox="'+view().join(' ')+'">'+svg(true)+'</svg>'}
+$('scope').onchange=()=>{if($('w').value&&$('h').value)run()};function sample(){$('autoPanel').hidden=true;$('manual').open=true;special=null;pixels=null;signature='';$('scope').value='top';photo='';ratios=null;$('recrop').classList.add('hide');$('bgLabel').classList.add('hide');for(let id of ['w','h','floor','xs','ys'])$(id).value=$(id).defaultValue;run(true)}
+function loadFile(file){if(!file)return;let pic=new Image(),url=URL.createObjectURL(file);pic.onload=()=>{URL.revokeObjectURL(url);img=pic;cropOpen()};pic.onerror=()=>{URL.revokeObjectURL(url);alert('เปิดภาพไม่ได้ กรุณาเลือกไฟล์ภาพใหม่')};pic.src=url}
+$('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''}
+document.onpaste=e=>{if($('help').open)return;if(e.clipboardData.files.length)loadFile(e.clipboardData.files[0])}
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if($('help').open)return;loadFile(e.dataTransfer.files[0])}
+function cropOpen(){let r=Math.min(1,2400/Math.max(img.width,img.height));cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);box=[0,0,cv.width,cv.height];paint();$('dlg').showModal()}
+function paint(){ctx.fillStyle='white';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);ctx.fillStyle='#00133099';ctx.beginPath();ctx.rect(0,0,cv.width,cv.height);ctx.rect(...box);ctx.fill('evenodd');ctx.strokeStyle='#168aff';ctx.lineWidth=Math.max(1,cv.width/400);ctx.strokeRect(...box)}
+function point(e){let r=cv.getBoundingClientRect();return [Math.round(cv.width*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))),Math.round(cv.height*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))]}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);origin=point(e)}
+cv.onpointermove=e=>{if(!origin)return;let [x,y]=point(e),[a,b]=origin;box=[Math.min(a,x),Math.min(b,y),Math.abs(a-x),Math.abs(b-y)];paint()}
+cv.onlostpointercapture=()=>origin=null
+function scan(data,w,h,v){
+let n=v?w:h,m=v?h:w,peaks=[],last=-10;
+for(let i=Math.ceil(n*.055);i<n*.945;i++){
+let score=0;
+for(let j=0;j<m;j++){let a=(v?j*w+i:i*w+j)*4,b=(v?1:w)*4*Math.min(i,Math.max(2,Math.round(n*.012)));let lum=k=>(data[k]+data[k+1]+data[k+2])/3;
+if(Math.max(Math.abs(lum(a)-lum(a-b)),Math.abs(lum(a)-lum(a+b)))>48&&Math.abs(lum(a)-lum(a-b))>25&&Math.abs(lum(a)-lum(a+b))>25)score++}
+if(score>m*.5){if(i-last>Math.max(3,n*.022))peaks.push([i,score]);else if(score>peaks.at(-1)[1])peaks[peaks.length-1]=[i,score];last=i}}
+return peaks.slice(0,40).map(p=>p[0]/n)}
+function scale(){if(!ratios)return;
+for(let i of [0,1]){
+let L=+$(['w','h'][i]).value,raw=ratios[i].map(t=>Math.round(t*L)),axisList=[0,...raw,L],sizes=i?[1339,2464]:[3814,4714,4939,5614,6064,6514],sum=0,centers=[];
+for(let j=1;j<axisList.length;j++){
+let d=axisList[j]-axisList[j-1]-(j>1?half:0)-(j<axisList.length-1?half:0);
+let size=sizes.reduce((a,b)=>Math.abs(a-d)<Math.abs(b-d)?a:b);
+sum+=size;if(j<axisList.length-1){centers.push(sum+half);sum+=gap}}
+let matched=sum===L&&centers.every((p,k)=>Math.abs(p-raw[k])<=Math.max(110,L*.012));
+$(['xs','ys'][i]).value=(matched?centers:raw).join(', ')
+}}
+const unitDB={36:3814,45:4714,47:4939,54:5614,59:6064,63:6514};
+const glyphs=[[36, 0, 1.457, "AACGJMOPPOOMKGBAAAAAAAADILNOPPNLIEAAAHPPOIFDDDFIOPNDAAAAABKPOKGDCDGNPPJADOOODAAAAAAAFPPKAAAAALPNCAAAAAABHGFBAAAAAAAAAAAADPPKAAAAFPPGAAAAAAAAAAAAAAAAAAAAAAAEMPODAAAAKPPBDGJKLLKHEBAAAAAAAALLMNPNKFBAAAAAMPPLNJHFFHKPPOHAAAAAAAHHHIKMPMIBAAAANPPKAAAAAAACNPPHAAAAAAAAAAAADNPNBAAALPPEAAAAAAAABPPNDEFCAAAAAAAAAJPPFAAAGPPGAAAAAAAACPPMIPPNCAAAAAAAANPPDAAAANPOCAAAAAABNPPHBKPPOIFDDDEHNPPHAAAAACMPOJFDCEHNPPJAAADHKMOPPPONLHCAAAAAAAAFKMOPPONKHDAA"], [36, 0, 2.413, "ABIMOPNJCAAAAAELOPNIBAAALLAAAAAAACLJBNPHDDHPOCAAAHPKEDIPLAAAPPAAAAAAADPLGOHAAAAIPHAADPKAAAAFFBAAPPAAAAAAADPLAAAAAAAHPHAAIPEAAAAAAAAAPPAAAAAAADPLAAAAAACNOCAALPBGKLJEAAAAPPAAAAAAADPLAAAELMOJCAAANPMKGGLPJAAAPPAAAAAAADPLAAACHIMOJBAAOPHAAAALPFAAPPAAAAAAADPLAAAAAAAGPKAAMPCAAAAFPIAAPPAAAAAAAEPLDFBAAAABPNAAJPEAAAAGPIAANPCAAAAAAHPJKPGAAAAEPMAAEPKAAAAKPEAAIPJAAAAABNPEDOOHDDGNPFAAAKPJDDJPLAAABMPLFDEHNPHAACJNOPNKDAAAAAGMOPMHAAAAAAGLOPONJDAA"], [36, 0, 2.413, "ILDAAAAAAAKLBAAAGMOPOKEAAAAACKOPOKCAKPFAAAAAAANPBAAJPJDDFNPGAAADOLECFNOCKPFAAAAAAANPBACOLAAAADPMAAANOBAAADGCKPFAAAAAAANPBAAAAAAAACPMAADPJAAAAAAAKPFAAAAAAANPBAAAAAAABKPGAAGPGFKLKGBAKPFAAAAAAANPBAAAADLMOLEAAAIPMLGGJPNCKPFAAAAAAANPBAAAACHIKOLDAAJPMAAAAGPKKPFAAAAAAAOPBAAAAAAAACOOBAHPHAAAABPNIPHAAAAAACPOAACFDAAAAALPDAEPJAAAABPNDPNBAAAAAKPJAAFPLAAAAAOPCAAOOBAAAFPJAIPNHEEGLPLBAAAMPIDDFLPJAAAFPKDCGOOCAADJNPPNKFAAAAAAHMOPOLGAAAAADLOPNJCA"], [36, 1, 3.83, "AEKLGAAAAHLJBAAAHKLJCAAAAAAAAALGAAAAEPIHOHAAIMGLLAALMHGLOBAAAAAAAALGAAAAKIAAGNABOCABJACPBAAAMGAAAAAAAALGBDBACBAAENAFMAAAAADPAAAAAAAMFAAHJALJOOOCAAAAJKAHJGLJBAAOKCAAAAAMFAAHJALNBAKKAAIMNBAIMMHNLAAFPPLFAAAMFAAHJALJAAFNAAILOEAIOAABPCAABGMPNBAMFAAHJALGAADOAAAAGNAILAAANFAAAAAENIAMFAAHJALGAADPBAAABPCGLAAAMFAAAAAAHLAMFAAIJALGAAEOMGAACPBDOAAAODHLAAAAIKALGAAKJALJAAGMHNEDLMAAMJDJNACPJDDHOFAJLCFNKALNDCMIAIOPLCAACMPMDAAELOPMFAACMPKFHAJFMPLB"], [36, 1, 3.617, "ADJLIBAAADJLHAAAAAAAAAAAAAAAACPDAAAAEPKHNNAACOJHOIAAAAAAAAAAAAAAACPDAAAAKKAADPEAJKAAEIAAADDAAAAAAAAAACPDCDBACCAABPEAODAAAAADONNOEAMHAACPACPIOOOCAAAAGOBBPCJLHAAKJAAIKAMHAACPACPLABMKAAGLOEACPMJJPIALHAAAAAMHAACPACPGAAHNAAGKPJACPGAAFOAHPKDAAAMHAACPACPDAAEOAAAADPFCPCAABPCAHNPMDAMHAACPACPDAAEPBBAAAMIAPCAAAPCAAADLMAMHAACPACPDAAEOMHAAANHAMHAADPBEAAADOALIAAFPACPGAAHMHOGDJPDAGOFDNKANICCKLAJNCDLPBCPMCDOIAINPMEAAAHOOKBADLOOLCACMPMCLBCLFNPKB"], [36, 1, 4.696, "BKPMCAAGONDAAAAAIOPLBAGFAAAFGAJLLKEAHLDJKACNEHLAAAAGMDDKJAIHAAAHIAMIHIPDKDACNAGIAAFAAAAKFAACJAIHAAAHIAMDAAKGAAABNAJEAAAAAAAKFAAAAAIHAAAHIAMDAAIGAAAFLALFKJBAAAAHMDAAAAIHAAAHIAMDAAMEACMMCAMMGKKAAAABMPMFAAIHAAAHIAMMLNJAABHMHAMGABOAAAAAAEKPIAIHAAAHIAMIGHNEAAABOALEAANCAAAAAAADPBIHAAAHIAMDAAELEAAANCKFAANBAAADAAAANCHJAAAIHAMDAACNNDAAOBHIABOAAAAOCAAAOBEMAAAMEAMDAAFMJLDIMADNDILAAAAJMEDJLAANIEINAAMIHHNHBLPNDAAHOMCAAAABJOOLCAADMPMDAAJLLLGA"], [36, 1, 4.304, "BJONFAAAKPMBAAGNPNGAAJEAAADKAELLLKDAHMDGOBAHLDJKAENECGODAMFAAAENAFNHHKOBKEAAMEAODABFAIIAAAHEAMFAAAENAFLAAAMFAAAALECOAAAAAJIAAAAAAMFAAAENAFLAAALFAAABNBDMFLIAAFOEAAAAAMFAAAENAFLAABNCAALOFAENLGMJAAKPNICAAMFAAAENAFOLLOHAAAHKMAEPBADOAAADINOCAMFAAAENAFMGGINDAAAALGENAAAPCAAAAAKJAMFAAAENAFLAAAGLEAAAIICOAAAPBDBAAAGLALGAAAGLAFLAAAFNNDAAJHAODADPAOFAAAHKAIKAAAKIAFLAAAHLJMDFODAJKDKKAINFDFOFACOHEHOCAFNHHIOFBKOOGAABLPLBAAIOPNGAAAENPMEAAELLLKFA"], [36, 3, 5.362, "HIHDAAAAHAAACKJBAAHLDAAAAAAAAAABLAAAOKLODAADPDAALJKKAEMHMAAAAAAAAAABLAAANAAHHAAHKHABMAANAJDAHAACCAAAAAABLBDANAAFIAAKEKAACAAMALAAAAGOOGCKABLBLNOFNAAIFAAMAMAAAACLAMGLDALBBKCKABLBPCDLOKLMAACKALCAAHNEANMJMAMAAACKABLBNAANOIJNEAFHAHFAAHNHAOBAMCJMCACKABLBLAANNAADLAINLNIAAABNANAAJDCLPFCKABLBLAANNAAANAMGGGLABAALBMAAJEAAFMCKABLBLAANNAABNBMAAAMDLAAMBLCAKCDAAMCLADLBNAANOHHMIEJAAAJENFFNAGJENAMDDMANCILCOEFKLLLIAFFAAAFFFOOEABLOFAFOOEAIOGIBILOD"], [36, 3, 5.596, "HIHCAAACFAAAHLEAAELEAAFLJCAAAAAAMAAAOKLOBAAIMAAEMHNABNHNADNGJLAAAAAAMAAANAAJEAALKBAIEAJDFIAGBHFAAMAAAAAAMBDANAAHFAAMHEABAAIDIEAAAHEAAAALAAMAMMOFNAAKDADJEHAAAALBJFLEAFLBAAALAAMAOEDLOKLLAAGGCKAADMJAKMIOABOOHAALAAMAOAANOIJOCAKDAMAADLMAKGAJEAAIOKALAAMANAANNAAFIANLLOCAAAJDKDAHGAAACOBLAAMAMAANNAACKBMGGKFBAAGGJEAHGAAAAJELAAMANAANNAAEJFIAAEIKCAHFGGAIEKCAAKDLABNAOAANOHHNFIFAABMGKDMCCMDNBHLDFNALDHMAOGFKLLLHAIBAAAKBLPIAAIOHABKPNEAFOIJAJJOD"], [36, 2, 3.239, "LLLLLIDAAAAAAHLEAAAAAHNPOJAAAADMPNGAOLHHIMPEAAAABONLAAAAHPGDFOIAACOJDHPFOIAAAAOJAAAAGOEPCAAAMJAAAINAAJLAAAFDOIAAAANKAAAALKAOHAAAAAAAAHNAAOHAAAAAOIAAADPFAAACPEAJMAAAAAAABMIABPFHLKDAONLLMOHAAAAINAADPDAAAAGMOJAACPNJGKPEOLGGHJOGAAAOHAAAMIAAAAEHKOFADPJAAAMLOIAAAAGPCAEPPPPPPMAAAAAAAHOBCPGAAAIOOIAAAADPFAJLCCCCDPDAECAAADPDAOHAAAINOIAAAAHPDANGAAAAALIAPIAAAFPBALLAAALLOLHHHJPKADPBAAAAAHNAJOGDENLAAEPIDIPFLLLLLKFAAGJAAAAAACLDAINPOKBAAAFMPNGA"], [36, 2, 4.217, "LLLLHAAAAAIIAAAAGOOJAAAFOOGAAJCAAADKOIHIOJAAABONAAADOEDNGACOFEOBANDAAAENODAAFOAAAFMKEAAHIAAHKAIJAAEBANDAAAENODAAEOAAAJIHJAAAAAAGKALFAAAAANDAAAENODAAIKAAANEDNAAAAAAKHANFJKEAANDAAAENOMLMMBAADOAAODAAAJNJAAOMHIOBANDAAAENOIGHMKAAHJAAJIAAAGINEAOHAAKGANDAAAENODAAANEALPPPPMAAAAAGMANEAAIIANDAAAENODAAAMGBODCCDPCDCAADOAMFAAIIAMEAAAGLODAABOEELAAAALFJIAAENAIJAAKGAJJAAAKIOIHHMNBJIAAAAHJEOEDLJADOEFOBAEPHEHOCLLLLICAKEAAAACJAHOPKBAAGOOGAAAFNPMEA"], [36, 3, 6.087, "LLKDAAAJCAAHOJAAIOFACMPJAEEAAGDFLLIANHINAAAOFACNDMCBLELAJHDMEGFAAIEHJHMGLAALBADJIAEHAHEFGAEAMAAEEGFAAIEHEADILAAKBAGFKAAAAGEIDAAANAAAAGFAAIEHEADJLAALAAKCLAAAAKCJGKDAKHAAAGFAAIEHEAFGOLNHAAMAJCAAMJAKLHLADONEAGFAAIEHMLNBNGHMBBLAGFAAIMBKFALAACJPDGFAAIEHJGKHLAAHFEPPPIAAAGGKDAKBAAAGJGGAAIEHEAALLAAFGHGCDKCCAEHIDAKBCAACKFGAAJDHEAALLAAHFKBAALGHAFGGGALBNAAEJDJAANBHEAAMNHHNCLAAAKENDLECLELAMHDLFANFHMAHJHKJLLLFAIAAAGDIOKAAJOEADMPJAAFONCAFLLJB"], [45, 0, 1.511, "AAAAAAAAACLPPPEAAAAAAOPPPPPPPPPPPPKAAAAAAAAAEOOOPPEAAAAABPPPFDDDDDDDDDCAAAAAAAAGPPENPPEAAAAACPPPBAAAAAAAAAAAAAAAAAIPNDANPPEAAAAAEPPPAAAAAAAAAAAAAAAAEMPKBAANPPEAAAAAGPPNEIKLLLJIFBAAAABKPPHAAAANPPEAAAAAHPPPNJHGGIMPPOHAABMPOEAAAAANPPEAAAAACEEDAAAAAAABLPPHDNPIBAAAAAANPPEAAAAAAAAAAAAAAAAACPPNMPPPPPPPPPPPPPPPPFAAAAAAAAAAAAAABPPNBCCCCCCCCCCOPPFCCBABMPPJAAAAAAACKPPGAAAAAAAAAAANPPEAAAAADOPPNHEDEGLPPPHAAAAAAAAAAAAKLLDAAAAAABFIMNPPPOMKHCAA"], [45, 0, 2.489, "AAAAABNPIAAAAOPPPPPPPCAAPPAAAAAAADPLAAAAAMOPIAAAAPIDDDDDDAAAPPAAAAAAADPLAAAAHPHPIAAABPGAAAAAAAAAPPAAAAAAADPLAAACOGEPIAAACPFAAAAAAAAAPPAAAAAAADPLAABNKAEPIAAAEPGILLKGAAAAPPAAAAAAADPLABMNBAEPIAAAFPOJGHLPNCAAPPAAAAAAADPLAJPDAAEPIAAABEBAAAAIPKAAPPAAAAAAADPLGPGAAAEPIAAAAAAAAAABPOAAPPAAAAAAAEPLNPPPPPPPPPJAAAAAAAABPOAANPCAAAAAAHPJBCCCCCFPICBAJOCAAAAHPJAAHPLBAAAADOPDAAAAAAEPIAAACPOGDEJPOBAAALPNHFFJPPGAAAAAAADLGAAAAELOPOMIBAAAAAGLOPPNJDAA"], [45, 0, 2.467, "KPFAAAAAAANPBAAAAAABNPIAAAAOPPPPPPPCKPFAAAAAAANPBAAAAABMOPIAAAAPMDDDDDDAKPFAAAAAAANPBAAAAAJPHPIAAABPLAAAAAAAKPFAAAAAAANPBAAAAEPGEPIAAACPKAAAAAAAKPFAAAAAAANPBAAABNIAEPIAAAEPKHLLKGAAKPFAAAAAAANPBAABMLAAEPIAAAFPPKGHLPNCKPFAAAAAAANPBAAJPCAAEPIAAABECAAAAIPKKPFAAAAAAAOPBAGPGAAAEPIAAAAAAAAAABPOIPHAAAAAACPOAANPPPPPPPPPJAAAAAAAABPOCPODAAAABLPHAABCCCCCFPICBAJPGAAAAHPJAGPPJFFIOPKAAAAAAAAAEPIAAACOPHDEJPOBAADJNPPNKFAAAAAAAAAADLGAAAACJNPOMIBA"], [45, 1, 3.851, "AAAAHCAAHIIIIBAAFKLJCAAAAAAAAALGAAAAAAAGPFAAPLKKKBAIOHGLOBAAAAAAAALGAAAAAABNNFABPBAAAAAOEAAAMGAAAAAAAALGBDBAAAHJLFABPAAAAAAPDAAAAAAMFAAHJALJOOOCABNBLFACODHGAAALMDAAAAAMFAAHJALNBAKKAHJALFADPPOPLAADOPLFAAAMFAAHJALJAAFNBOBALFACJBACOFAAAGMPNBAMFAAHJALGAADOIJAALFAAAAAAKIAAAAAENIAMFAAHJALGAADPNMLLOMGAAAAAJJAAAAAAHLAMFAAIJALGAAEOFFFFNIDEJAAAMHENAAAAIKALGAAKJALJAAGMAAAALFACPHDIOCBNLEDHOFAJLCFNKALNDCMIAAAAJDAAFNPMEAACKOPMFAACMPKFHAJFMPLB"], [45, 1, 3.638, "AAAAGEAAEIIIIFAAAAAAAAAAAAAAACPDAAAAAAADPIAAJNKKKHAAAAAAAAAAAAAAACPDAAAAAAALMIAAKHAAAAAAADDBAAAAAAAAACPDCDBAAAFMIIAAKGAAAAACNNNOEALIAACPACPIOOOCABOEIIAALGGHDAAHKAAGKALIAACPACPLABMKAHLAIIAAMPOOPFAIJAAAAALIAACPACPGAAHNBOBAIIAAHEAAHOAEPKEAAALIAACPACPDAAEOIJAAIIAAAAAABPCAGNPNDALIAACPACPDAAEPNMLLNNKAAAAAAPDAAACKMALIAACPACPDAAEOFFFFLKFAKCAADPBDBAADOAKJAAFPACPGAAHMAAAAIIAALLDDMKAKKCCILAHNCDLPBCPMCDOIAAAAGGAABLOOKBABLOPLCABLPMCLBCLFNPKB"], [45, 1, 4.717, "AAAIFADLLLKAAAAAGOPLBAGFAAAFGAJLLKEAAACPGAFLHHGAAAADNEDKJAIHAAAHIAMIHIPDAAJLGAGIAAAAAAAHIAACJAIHAAAHIAMDAAKGAANHGAGHAAAAAAAHIAAAAAIHAAAHIAMDAAIGAFIHGAHIGGAAAAAEODAAAAIHAAAHIAMDAAMEAMCHGAHPLNKAAAAAKPMFAAIHAAAHIAMMLNJAEKAHGADEABOCAAAAAEKPIAIHAAAHIAMIGHNEKDAHGAAAAALEAAAAAAADPBIHAAAHIAMDAAELOPPPPHAAAAKEAAACBAAANCHJAAAIHAMDAACNCCCIIBJFAANDAAALFAAAOBEMAAAMEAMDAAFMAAAHGAHMDHNAAAAGNEDJLAANIEINAAMIHHNHAAAFFAAKPNDAAAAAIOOLCAADMPMDAAJLLLGA"], [45, 1, 4.326, "AAAFJAAJLLLKAAFNPNHAAIEAAACKADLLLKEAAABNLAAMJHHGACOGCFOEAKGAAACNAEOHHJPDAAGLLAANDAAAAFKAAAGFAKGAAACNAENAAALGAAMELAANCAAAAGKAAAAAAKGAAACNAENAAAKGADKCLAAOEHFAACOGAAAAAKGAAACNAENAABNEALECLAAPNKOJAAHPOJCAAKGAAACNAEOLLOIAEMACLAAHCADPCAACHNPEAKGAAACNAEOGGINEKDACLAAAAAANEAAAAAJKAKGAAACNAENAAAFLOPPPPOAAAAAMECBAAAEMAJHAAAEMAENAAADNCCCEMCCOAABPDLHAAAGLAHMAAAJJAENAAAGMAAACLAANIDJNAFOGDFNGACOIEHPEAEOHHIOHAAACJAADMPMCAAGNPNHAAADMPNFAADLLLKGA"], [45, 3, 5.362, "HIHDAAAAHAAAAAEDAFIIHAAAAAAAAAABLAAAOKLODAADPDAAAANFALLKJAAAAAAAAAABLAAANAAHHAAHKHAAAENFALBAAAACCAAAAAABLBDANAAFIAAKEKAAAJIFAMAAAAGOOGCKABLBLNOFNAAIFAAMAMAABLGFAMEHBALBBKCKABLBPCDLOKLMAACKALCAFGGFAMOOKAMAAACKABLBNAANOIJNEAFHAHFALBGFAIBANBJMCACKABLBLAANNAADLAINLNIBKAGFAAAAKDCLPFCKABLBLAANNAAANAMGGGLFNLNNDAAAJEAAFMCKABLBLAANNAABNBMAAAMCFFJJCJAALDDAAMCLADLBNAANOHHMIEJAAAJDAAGFAMGFNAMDDMANCILCOEFKLLLIAFFAAAFFAAEEADNOEAFOOEAIOGIBILOD"], [45, 3, 5.596, "HIHCAAACFAAAABFADIIIAAFLJCAAAAAAMAAAOKLOBAAIMAAAAHKAGMKKBDNGJLAAAAAAMAAANAAJEAALKBAAALKAHFAAAHFAAMAAAAAAMBDANAAHFAAMHEAADIKAHEAAAHEAAAALAAMAMMOFNAAKDADJEHAAJDKAIGHCAFLBAAALAAMAOEDLOKLLAAGGCKAALAKAIPOMABOOHAALAAMAOAANOIJOCAKDAMAEHAKAFDAMDAAIOKALAAMANAANNAAFIANLLOCICAKAAAAHGAAACOBLAAMAMAANNAACKBMGGKFMLLOGAAAHGAAAAJELAAMANAANNAAEJFIAAEIEFFMDIBAIFKCAAKDLABNAOAANOHHNFIFAABMAAAKAIJENBHLDFNALDHMAOGFKLLLHAIBAAAKAAAIABMOGABKPNEAFOIJAJJOD"], [45, 2, 3.311, "OPPPOMGAAAAAAKPGAAAAAAAAKOAAALPPPPPFOKDDEJPGAAAACPLMAAAAAAAFOOAAALKDDDDBOIAAAANKAAAAHODPDAAAAABOJOAAAMIAAAAAOIAAAANJAAAAMJANIAAAAAIMDOAAANHAAAAAOIAABHPDAAADPDAHOAAAADOCDOAAAOJJLJDAOPPPPOGAAAAJMAACPEAAANHADOAAAPOIHMPEOKDDEHOIAAAOHAAALIAAHNAADOAAAECAAANLOIAAAAGPCAEPPPPPPMACOEAADOAAAAAAAAIOOIAAAADPFAJLCCCCDPDGPPPPPPPGAAAAAAIOOIAAAAJPCAOFAAAAALJBCCCCEOCBDOEAAANLOMJJJMPJAEPBAAAAAHOAAAAADOAAAMOGELPELLLLLKFAAGJAAAAAACLDAAAACKAAACKOPMFA"], [45, 2, 4.311, "OPPOLCAAAALMAAAAAAFOAAIPPPPBANDAAAENOFDEMLAAABONBAAAAANOAAJJDDDAANDAAAENODAAFOAAAFLKFAAAAFKNAAKGAAAAANDAAAENODAAENAAAKHGJAAAAMENAAKGAAAAANDAAAENODABLIAAAOCCOAAAELANAALIKKDAANDAAAENOPPPMBAAENAANEAALDANAAMNHJOBANDAAAENOGDEKMAAHIAAJIADLAANAADBAALGANDAAAENODAAANEALPPPPMAKFAANAAAAAAIIANDAAAENODAAAMGBODCCDPCOPPPPPCAAAAIIAMEAAAGLODAACOEFLAAAALGBCCCNCAOEAALGAJKAAALHOKJJONAJIAAAAHJAAAANAAKNEHOBADPJFKOBLLLLICAKEAAAACJAAAAKAABLPNFAAAFNPMEA"], [45, 3, 6.087, "LLKDAAAJCAAABJAELLJACMPJAEEAAGDFLLIANHINAAAOFAAAFMAGJHFAJHDMEGFAAIEHJHMGLAALBADJIAAAJKAHEAAAMAAEEGFAAIEHEADILAAKBAGFKAAAKKAHEAAANAAAAGFAAIEHEADJLAALAAKCLAAFGKAIGHBAKHAAAGFAAIEHEAFGOLNHAAMAJCAKBKAINMJADONEAGFAAIEHMLNBNGHMBBLAGFBKAKAECAMAACJPDGFAAIEHJGKHLAAHFEPPPIGFAKAAAAKBAAAGJGGAAIEHEAALLAAFGHGCDKJPPPJAAAKCCAACKFGAAJDHEAALLAAHFKBAALBCCLBKCALBNAAEJDJAANBHEAAMNHHNCLAAAKBAAKAIIEMAMHDLFANFHMAHJHKJLLLFAIAAAGDAAIABMOEADMPJAAFONCAFLLJB"], [47, 0, 1.545, "AAAAAAAAACLPPPEAAAAANPPPPPPPPPPPPPPKAAAAAAAACNPPPPEAAAAADEEEEEEEEEEEIPPGAAAAAAAEOPGNPPEAAAAAAAAAAAAAAACKPOFAAAAAAAIPNDANPPEAAAAAAAAAAAAAAEOPNCAAAAAABLPNBAANPPEAAAAAAAAAAAAADPPMCAAAAAAGOPKBAAANPPEAAAAAAAAAAAADOPJAAAAAABKPOHAAAAANPPEAAAAAAAAAAACOPKAAAAAABMPLBAAAAAANPPEAAAAAAAAAAALPOBAAAAAALPPLLLLLLLLPPPMLLEAAAAAAAEPPIAAAAAAAEFFFFFFFFFFOPPIFFCAAAAAAAMPPBAAAAAAAAAAAAAAAAAANPPEAAAAAAAAABPPMAAAAAAAAAAAAAAAAAAANPPEAAAAAAAAAEPPKAAAAAAAA"], [47, 0, 2.489, "AAAAABNPIAAAJPPPPPPPPMAAPPAAAAAAADPLAAAAAMOPIAAACDDDDDDIPHAAPPAAAAAAADPLAAAAHPHPIAAAAAAAAACOLAAAPPAAAAAAADPLAAACOGEPIAAAAAAAAAMOCAAAPPAAAAAAADPLAABNKAEPIAAAAAAAAIPEAAAAPPAAAAAAADPLABMNBAEPIAAAAAAAEPJAAAAAPPAAAAAAADPLAJPDAAEPIAAAAAAALPBAAAAAPPAAAAAAADPLGPGAAAEPIAAAAAADPKAAAAAAPPAAAAAAAEPLNPPPPPPPPPJAAAAJPEAAAAAANPCAAAAAAHPJBCCCCCFPICBAAAAOOAAAAAAAHPLBAAAADOPDAAAAAAEPIAAAAACPMAAAAAAAALPNHFFJPPGAAAAAAADLGAAAAACLJAAAAAAAAAGLOPPNJDAA"], [47, 0, 2.467, "KPFAAAAAAANPBAAAAAABNPIAAAJPPPPPPPPMKPFAAAAAAANPBAAAAABMOPIAAACDDDDDDIPHKPFAAAAAAANPBAAAAAJPHPIAAAAAAAAACOLAKPFAAAAAAANPBAAAAEPGEPIAAAAAAAAAMOCAKPFAAAAAAANPBAAABNIAEPIAAAAAAAAIPEAAKPFAAAAAAANPBAABMLAAEPIAAAAAAAEPJAAAKPFAAAAAAANPBAAJPCAAEPIAAAAAAALPBAAAKPFAAAAAAAOPBAGPGAAAEPIAAAAAACPKAAAAIPHAAAAAACPOAANPPPPPPPPPJAAAAHPEAAAACPODAAAABLPHAABCCCCCFPICBAAAAKOAAAAAAGPPJFFIOPKAAAAAAAAAEPIAAAAAAMMAAAAAAADJNPPNKFAAAAAAAAAADLGAAAAAAKJAAAAA"], [47, 1, 3.851, "AAAAHCADIIIIIEAAFKLJCAAAAAAAAALGAAAAAAAGPFAEKKKKOHAIOHGLOBAAAAAAAALGAAAAAABNNFAAAAABOBAOEAAAMGAAAAAAAALGBDBAAAHJLFAAAAAIIAAPDAAAAAAMFAAHJALJOOOCABNBLFAAAABOBAALMDAAAAAMFAAHJALNBAKKAHJALFAAAAGKAAADOPLFAAAMFAAHJALJAAFNBOBALFAAAAMFAAAAAGMPNBAMFAAHJALGAADOIJAALFAAABPBAAAAAAAENIAMFAAHJALGAADPNMLLOMGAAFMAAAAAAAAAHLAMFAAIJALGAAEOFFFFNIDAAIJAAAENAAAAIKALGAAKJALJAAGMAAAALFAAAKIAAABNLEDHOFAJLCFNKALNDCMIAAAAJDAAAIFAAAACKOPMFAACMPKFHAJFMPLB"], [47, 1, 3.638, "AAAAGEAAHIIIIIBAAAAAAAAAAAAAACPDAAAAAAADPIAAKKKKLPBAAAAAAAAAAAAAACPDAAAAAAALMIAAAAAAHJAAADDBAAAAAAAAACPDCDBAAAFMIIAAAAABOCACNNNOEALIAACPACPIOOOCABOEIIAAAAAGKAAHKAAGKALIAACPACPLABMKAHLAIIAAAAAMEAAIJAAAAALIAACPACPGAAHNBOBAIIAAAADOAAAEPKEAAALIAACPACPDAAEOIJAAIIAAAAIKAAAAGNPNDALIAACPACPDAAEPNMLLNNKAAANGAAAAAACKMALIAACPACPDAAEOFFFFLKFAACPDAAADBAADOAKJAAFPACPGAAHMAAAAIIAAAEPCAAAKKCCILAHNCDLPBCPMCDOIAAAAGGAAADLBAAABLOPLCABLPMCLBCLFNPKB"], [47, 1, 4.717, "AAAIFAHLLLLDAAAAGOPLBAGFAAAFGAJLLKEAAACPGAEHHHNCAAADNEDKJAIHAAAHIAMIHIPDAAJLGAAAACLAAAAHIAACJAIHAAAHIAMDAAKGAANHGAAAAIGAAAAHIAAAAAIHAAAHIAMDAAIGAFIHGAAAAMBAAAAEODAAAAIHAAAHIAMDAAMEAMCHGAAADLAAAAAAKPMFAAIHAAAHIAMMLNJAEKAHGAAAIGAAAAAAAEKPIAIHAAAHIAMIGHNEKDAHGAAAMCAAAAAAAAADPBIHAAAHIAMDAAELOPPPPHAAOAAAAAACBAAANCHJAAAIHAMDAACNCCCIIBACNAAAAAALFAAAOBEMAAAMEAMDAAFMAAAHGAADLAAAAAAGNEDJLAANIEINAAMIHHNHAAAFFAADIAAAAAAAIOOLCAADMPMDAAJLLLGA"], [47, 1, 4.326, "AAAFJABLLLLLDAFNPNHAAIEAAACKADLLLKEAAABNLABHHHHOCCOGCFOEAKGAAACNAEOHHJPDAAGLLAAAAAFLAFKAAAGFAKGAAACNAENAAALGAAMELAAAAAKEAGKAAAAAAKGAAACNAENAAAKGADKCLAAAABNAACOGAAAAAKGAAACNAENAABNEALECLAAAAHIAAAHPOJCAAKGAAACNAEOLLOIAEMACLAAAAMEAAAACHNPEAKGAAACNAEOGGINEKDACLAAACOAAAAAAAAJKAKGAAACNAENAAAFLOPPPPOAAFLAAACBAAAEMAJHAAAEMAENAAADNCCCEMCAAHJAAALHAAAGLAHMAAAJJAENAAAGMAAACLAAAIIAAAFOGDFNGACOIEHPEAEOHHIOHAAACJAAAHFAAAAGNPNHAAADMPNFAADLLLKGA"], [47, 3, 5.362, "HIHDAAAAHAAAAAEDAHIIIBAAAAAAAAABLAAAOKLODAADPDAAAANFAKKKNDAAAAAAAAABLAAANAAHHAAHKHAAAENFAAAALAACCAAAAAABLBDANAAFIAAKEKAAAJIFAAAEIAGOOGCKABLBLNOFNAAIFAAMAMAABLGFAAAJDALBBKCKABLBPCDLOKLMAACKALCAFGGFAAAMAAMAAACKABLBNAANOIJNEAFHAHFALBGFAACKAAJMCACKABLBLAANNAADLAINLNIBKAGFAAFHAACLPFCKABLBLAANNAAANAMGGGLFNLNNDAIEAAAAFMCKABLBLAANNAABNBMAAAMCFFJJBAKCAADAAMCLADLBNAANOHHMIEJAAAJDAAGFAALBAAMDDMANCILCOEFKLLLIAFFAAAFFAAEEAAJBAAFOOEAIOGIBILOD"], [47, 3, 5.596, "HIHCAAACFAAAABFAFIIIDAFLJCAAAAAAMAAAOKLOBAAIMAAAAHKAHKKNFDNGJLAAAAAAMAAANAAJEAALKBAAALKAAAALBHFAAMAAAAAAMBDANAAHFAAMHEAADIKAAACKAHEAAAALAAMAMMOFNAAKDADJEHAAJDKAAAHFAFLBAAALAAMAOEDLOKLLAAGGCKAALAKAAALBABOOHAALAAMAOAANOIJOCAKDAMAEHAKAAAMAAAAIOKALAAMANAANNAAFIANLLOCICAKAABJAAAAACOBLAAMAMAANNAACKBMGGKFMLLOGADGAAAAAAJELAAMANAANNAAEJFIAAEIEFFMDAGFAAKCAAKDLABNAOAANOHHNFIFAABMAAAKAAHDAAHLDFNALDHMAOGFKLLLHAIBAAAKAAAIAAGCAABKPNEAFOIJAJJOD"], [47, 2, 3.386, "OPPPOMGAAAAAAKPGAAAAAAAAKOAADPPPPPPNOKEEFLPFAAAABPMMAAAAAAAEPOAABEEEEEMKOIAAAAOJAAAAGOEPCAAAAAAMKOAAAAAAADOCOIAAAANJAAAAMJANIAAAAAIMDOAAAAAAAMIAOIAAAEPEAAACPEAINAAAACPDDOAAAAAAEOBAONLLMOHAAAAINAADPDAAALJADOAAAAAAKIAAOLGGHJOGAAAOHAAAMIAAGNBADOAAAAABOCAAOIAAAAHPCADPPPPPPMABOGAADOAAAAAFMAAAOIAAAADPFAINGGGGHPCFPLLLMPLFAAAKJAAAOIAAAAGPDANGAAAAAMHCFFFFHOFCAAANGAAAOKEEEHPMACPCAAAAAINAAAAADOAAAABPFAAAOPPPPNJBAIMAAAAAAEPDAAAADOAAAACPEAAA"], [47, 2, 4.311, "OPPOLCAAAALMAAAAAAFOAAOPPPPHANDAAAENOFDEMLAAABONBAAAAANOAADDDDLEANDAAAENODAAFOAAAFLKFAAAAFKNAAAAABNAANDAAAENODAAENAAAKHGJAAAAMENAAAAAHIAANDAAAENODABLIAAAOCCOAAAELANAAAAAOCAANDAAAENOPPPMBAAENAANEAALDANAAAAELAAANDAAAENOGDEKMAAHIAAJIADLAANAAAAIHAAANDAAAENODAAANEALPPPPMAKFAANAAAAMDAAANDAAAENODAAAMGBODCCDPCOPPPPPCAAOAAAAMEAAAGLODAACOEFLAAAALGBCCCNCAACMAAAAJKAAALHOKJJONAJIAAAAHJAAAANAAAELAAAADPJFKOBLLLLICAKEAAAACJAAAAKAAADIAAAAAFNPMEA"], [47, 3, 6.087, "LLKDAAAJCAAABJAILLLBCMPJAEEAAGDFLLIANHINAAAOFAAAFMAFHHMAJHDMEGFAAIEHJHMGLAALBADJIAAAJKAAABKAMAAEEGFAAIEHEADILAAKBAGFKAAAKKAAAEGANAAAAGFAAIEHEADJLAALAAKCLAAFGKAAAIDAKHAAAGFAAIEHEAFGOLNHAAMAJCAKBKAAAKAADONEAGFAAIEHMLNBNGHMBBLAGFBKAKAAAKAAACJPDGFAAIEHJGKHLAAHFEPPPIGFAKAADHAAAAAGJGGAAIEHEAALLAAFGHGCDKJPPPJAFFAACAACKFGAAJDHEAALLAAHFKBAALBCCLBAHEABNAAEJDJAANBHEAAMNHHNCLAAAKBAAKAAIDAAMHDLFANFHMAHJHKJLLLFAIAAAGDAAIAAGCAADMPJAAFONCAFLLJB"], [54, 0, 1.511, "AGPPPPPPPPPPPPPDAAAAAAAAAAAAGOPPMAAAAIPPHDDDDDDDDDDBAAAAAAAAAABKPOPPMAAAAKPPCAAAAAAAAAAAAAAAAAAAABMPLGPPMAAAALPPAAAAAAAAAAAAAAAAAAAADNPJAGPPMAAAANPNDGJKLLKIFBAAAAAAAAAGPOFAAGPPMAAAAPPPOLIGGHKOPPMDAAAAAFNPMCAAAGPPMAAAAEEDAAAAAAABLPPOBAAAGPPLBAAAAGPPMAAAAAAAAAAAAAAACPPPFAAJPNGAAAAAAGPPMAAAAAAAAAAAAAAABPPPGAEPPPPPPPPPPPPPPPPNGOPJBAAAAAABKPPNBAACCCCCCCCCCHPPMCCBAKPPPKFDDFIOPPNCAAAAAAAAAAAAAGPPMAAAAAEILNOPPONLHEAAAAAAAAAAAAAAAELLJAAA"], [54, 0, 2.467, "AOPPPPPPPCAAAAAAAGPNAAAAPPAAAAAAADPLAPMDDDDDDAAAAAAADOPNAAAAPPAAAAAAADPLBPLAAAAAAAAAAAABNJONAAAAPPAAAAAAADPLCPKAAAAAAAAAAAAKOCONAAAAPPAAAAAAADPLEPKHKLKGAAAAAAJODAONAAAAPPAAAAAAADPLFPPKHHLPNCAAAHPFAAONAAAAPPAAAAAAADPLBECAAAAIPKAAEPIAAAONAAAAPPAAAAAAADPLAAAAAAABPOACOKAAAAONAAAAPPAAAAAAAEPLAAAAAAABPOAIPPPPPPPPPOAANPCAAAAAAHPJJPGAAAAHPJABCCCCCCONCBAAHPLBAAAADOPDCOPIEEJPOBAAAAAAAAONAAAAALPNHFFKPPGAACJNPPMIBAAAAAAAAAKJAAAAAAGLOPONJDAA"], [54, 0, 2.489, "KPFAAAAAAANPBAAOPPPPPPPCAAAAAAAGPNAAKPFAAAAAAANPBAAPMDDDDDDAAAAAAADOPNAAKPFAAAAAAANPBABPLAAAAAAAAAAAABNJONAAKPFAAAAAAANPBACPKAAAAAAAAAAAAKOCONAAKPFAAAAAAANPBAEPKHKLKHBAAAAAJODAONAAKPFAAAAAAANPBAFPPKHGJONCAAAHPFAAONAAKPFAAAAAAANPBABECAAAADPKAAEPIAAAONAAKPFAAAAAAAOPBAAAAAAAAAMOACOKAAAAONAAIPHAAAAAACPOAAAAAAAAAAMOAIPPPPPPPPPOCPODAAAABLPHAAJPGAAAADPJABCCCCCCONCBAGPPIFFIOPKAAACOPIEDHOOBAAAAAAAAONAAAADJNPPNKFAAAAACJNPPNKDAAAAAAAAAKJAA"], [54, 1, 3.83, "DIIIIFAAAAAHCAAAHKLJCAAAAAAAAALGAAAAGOKKKHAAAAGPFAALMHGLOBAAAAAAAALGAAAAHKAAAAAAABNNFACPBAAAMGAAAAAAAALGBDBAHJAAAAAAAHJLFADPAAAAAAAMFAAHJALJOOOCIJFHDAAABNBLFAAOKCAAAAAMFAAHJALNBAKKJPOOPFAAHJALFAAFPPLFAAAMFAAHJALJAAFNFGAAHOABOBALFAAABGMPNBAMFAAHJALGAADOAAAABPCIJAALFAAAAAAENIAMFAAHJALGAADPAAAAAPDNMLLOMGAAAAAAHLAMFAAIJALGAAEOIEAADPBFFFFNIDHLAAAAIKALGAAKJALJAAGMINEDMKAAAAALFACPJDDHOFAJLCFNKALNDCMIAJOOKBAAAAAJDAAELOPMFAACMPKFHAJFMPLB"], [54, 1, 3.617, "DIIIIIBAAAADIBAAAAAAAAAAAAAAACPDAAAAGOKKKKBAAAAMPCAAAAAAAAAAAAAAACPDAAAAHMAAAAAAAAFMPCAAADDAAAAAAAAAACPDCDBAHLAAAAAAAANFPCADONNOEAMHAACPACPIOOOCIKEHFAAAAIKCPCAKJAAIKAMHAACPACPLABMKJOPOPJAACPDCPCALHAAAAAMHAACPACPGAAHNFHAAEPFAJIACPCAHPKDAAAMHAACPACPDAAEOAAAAANICNBACPCAAHNPMDAMHAACPACPDAAEPAAAAALJHOLLMPMEAAADLMAMHAACPACPDAAEOIFAABOHDFFFHPGCEAAADOALIAAFPACPGAAHMIOFDKOCAAAACPCANICCKLAJNCDLPBCPMCDOIAIOPLDAAAAACLBADLOOLCACMPMCLBCLFNPKB"], [54, 1, 4.696, "FLLLIAAAAKDAAAAAIOPLBAGFAAAFGAJLLKEAIKHHFAAAEPEAAAAGMDDKJAIHAAAHIAMIHIPDIFAAAAAALLEAAAAKFAACJAIHAAAHIAMDAAKGJFAAAAACLJEAAAAKFAAAAAIHAAAHIAMDAAIGJGHFAAAIGJEAAAAHMDAAAAIHAAAHIAMDAAMEKOKOHABMAJEAAAABMPMFAAIHAAAHIAMMLNJAFDADOAGHAJEAAAAAAEKPIAIHAAAHIAMIGHNEAAAANCMBAJEAAAAAAAADPBIHAAAHIAMDAAELAAAANDPPPPPEAAADAAAANCHJAAAIHAMDAACNMCABOBCCCKFBAAAOCAAAOBEMAAAMEAMDAAFMJKDJLAAAAJEAAAAJMEDJLAANIEINAAMIHHNHBLPMCAAAAHDAAAABJOOLCAADMPMDAAJLLLGA"], [54, 1, 4.304, "FLLLLBAAABLBAAGNPNGAAJEAAADKAELLLKDAILHHHAAAAIPCAENECGODAMFAAAENAFNHHKOBIHAAAAAABNMCAIIAAAHEAMFAAAENAFLAAAMFJGAAAAAAHIMCAJIAAAAAAMFAAAENAFLAAALFJGGGBAAAMBMCAFOEAAAAAMFAAAENAFLAABNCKOLNMAAFJAMCAAKPNICAAMFAAAENAFOLLOHAFDAAMFANCAMCAAADINOCAMFAAAENAFMGGINDAAAAIIFJAAMCAAAAAAKJAMFAAAENAFLAAAGLAAAAIIJPPPPPEDBAAAGLALGAAAGLAFLAAAFNMDAAKGBCCCMEBOFAAAHKAIKAAAKIAFLAAAHLJLDGOCAAAAMCAINFDFOFACOHEHOCAFNHHIOFBLPNFAAAAAJBAAIOPNGAAAENPMEAAELLLKFA"], [54, 3, 5.362, "HIHDAAAAHAAAGIIGAAADEAAAAAAAAAABLAAAOKLODAADPDAAMKKIAAALIAAAAAAAAAABLAAANAAHHAAHKHAAMAAAAACNIAACCAAAAAABLBDANAAFIAAKEKAAMAAAAAHIIAGOOGCKABLBLNOFNAAIFAAMAMAAMFGAAALEIALBBKCKABLBPCDLOKLMAACKALCAOOPHADIEIAMAAACKABLBNAANOIJNEAFHAHFAIABOAJDEIAJMCACKABLBLAANNAADLAINLNIAAAAMCLAEIACLPFCKABLBLAANNAAANAMGGGLAAAALFNLMNEAAFMCKABLBLAANNAABNBMAAAMCIAANCFFIKCDAAMCLADLBNAANOHHMIEJAAAJENEGLAAAEIAMDDMANCILCOEFKLLLIAFFAAAFFFONDAAADGAFOOEAIOGIBILOD"], [54, 3, 5.596, "HIHCAAACFAADIIIAAACFAAFLJCAAAAAAMAAAOKLOBAAIMAAGMKKBAAJKADNGJLAAAAAAMAAANAAJEAALKBAGFAAAAAMKAHFAAMAAAAAAMBDANAAHFAAMHEAGEAAAADIKAHEAAAALAAMAMMOFNAAKDADJEHAHGHCAAJDKAFLBAAALAAMAOEDLOKLLAAGGCKAHPOMAALCKABOOHAALAAMAOAANOIJOCAKDAMAEDAKDFHCKAAAIOKALAAMANAANNAAFIANLLOCAAAGGKCCKAAAACOBLAAMAMAANNAACKBMGGKFAAAGGNLMOGAAAAJELAAMANAANNAAEJFIAAEIHBAHFFFGMDKCAAKDLABNAOAANOHHNFIFAABMHJDNBAACKAHLDFNALDHMAOGFKLLLHAIBAAAKBMOHAAABHABKPNEAFOIJAJJOD"], [54, 2, 3.333, "OPPPOMGAAAAAAKPDAAAAIPPPPPHAAAAAFPGAOKDDEJPGAAAACPMJAAAAJKDDDDBAAAAANPGAOIAAAANKAAAAHOGOAAAAKIAAAAAAAAAHKOGAOIAAAANJAAAAMJCPEAAAKHAAAAAAAABOEOGAOIAABHPDAAADPDALKAAALJJLKFAAAAKKAOGAOPPPPOGAAAAJMAAFPBAAMOIGKPGAAGNBAOGAOKDDEHOIAAAOHAAAOGAADCAAAKMABOGAAOGAOIAAAAGPCAFPPPPPPMAAAAAAAFOAIMAAAOGAOIAAAADPEALLCCCCFPDAAAAAAEOANPPPPPPOOIAAAAJPCCPFAAAAANJAOEAAAJMABCCCCOHCOMJJJMPJAIPBAAAAAIOAKOGDIPGAAAAAAOGALLLLLKFAAJIAAAAAADLDBKOPNHAAAAAAALEA"], [54, 2, 4.311, "OPPOLCAAAALMAAACPPPPHAAAALJAANDAAAENOFDEMLAAABONBAADMDDDBAAAEOJAANDAAAENODAAFOAAAFLKFAAEKAAAAAAAJKJAANDAAAENODAAENAAAKHGJAAEKAAAAAABMGJAANDAAAENODABLIAAAOCCOAAFLJLGAAAIGFJAANDAAAENOPPPMBAAENAANEAGOIHOGACNBFJAANDAAAENOGDEKMAAHIAAJIACCAAGMAIIAFJAANDAAAENODAAANEALPPPPMAAAAADOBNBAFJAANDAAAENODAAAMGBODCCDPCAAAADOEPPPPPLAMEAAAGLODAACOEFLAAAALGIIAAGMACCCGKBAJKAAALHOKJJONAJIAAAAHJEOFEOGAAAAFJAADPJFKOBLLLLICAKEAAAACJAIOOJAAAAAEHAAAFNPMEA"], [54, 3, 6.087, "LLKDAAAJCABLLLCAAFFACMPJAEEAAGDFLLIANHINAAAOFACMHHBAALHAJHDMEGFAAIEHJHMGLAALBADJIACJAAAABMHAMAAEEGFAAIEHEADILAAKBAGFKADJAAAAFIHANAAAAGFAAIEHEADJLAALAAKCLADJHDAAJEHAKHAAAGFAAIEHEAFGOLNHAAMAJCEPLOBBKDHADONEAGFAAIEHMLNBNGHMBBLAGFCEAIFFFDHAACJPDGFAAIEHJGKHLAAHFEPPPIAAAEHKBDHAAAAGJGGAAIEHEAALLAAFGHGCDKAAAEHOPPPDCAACKFGAAJDHEAALLAAHFKBAALFGAGGCCFIBNAAEJDJAANBHEAAMNHHNCLAAAKEMDMCAADHAMHDLFANFHMAHJHKJLLLFAIAAAGDJOIAAADFADMPJAAFONCAFLLJB"], [59, 0, 1.457, "AELLLLLLLLLLLLLCAAAAAADIMNOPPOLIEAAAAIPPMHHHHHHHHHHBAAAABLPPJGDCDFLPPNCAAJPPJAAAAAAAAAAAAAAAKPPFAAAAAAAHPPNBALPPHAAAAAAAAAAAAAAAOPOAAAAAAAAAMPPGANPPGCFHHHHFDAAAAAAAOPOAAAAAAAAAKPPKAOPPOOMKKLMPPOIBAAAAIPPIAAAAAAAGPPPMAHHHFAAAAAABHPPMBAAAAIPPNJHGGINNHPPLAAAAAAAAAAAAAJPPFAAAAABGJKLLKIEAGPPIAAAAAAAAAAAAAJPPGAAAAAAAAAAAAAACOPPDHOPMBAAAAAAACOPOBAAADIJDAAAAAAAMPPJABLPPNHEDCDFIOPNEAAAABMPOHEDCDGNPPJAAAAEHKNOPPONMJFAAAAAAAAGKNOPPONKFBAAA"], [59, 0, 2.413, "AKLLLLLLLBAAACJNPOLEAAAALLAAAAAAACLJAPNHHHHHHBAADOOGDEMPFAAAPPAAAAAAADPLBPLAAAAAAAAAMPDAAABOOBAAPPAAAAAAADPLCPKAAAAAAAAAOOAAAAAJPEAAPPAAAAAAADPLDPJDGHGCAAAAOOAAAAAIPHAAPPAAAAAAADPLFPOOLKOPJAAAKPFAAABNPIAAPPAAAAAAADPLCHFAAABKPJAACNPJGHNLPHAAPPAAAAAAADPLAAAAAAABPOAAABHKLJDHPGAAPPAAAAAAAEPLAAAAAAABPOAAAAAAAAALPCAANPCAAAAAAHPJJPEAAAAGPKAAEJCAAADPLAAAIPJAAAAABNPEEPOGDDHOODAAEPMECFNOCAAABMPLFDEHNPHAACJNPPMIBAAAAELOPOJCAAAAAAGLOPONJDAA"], [59, 0, 2.413, "ILDAAAAAAAKLBAAHLLLLLLLFAAABHNPOMGAAKPFAAAAAAANPBAAKPHHHHHHDAABMPHDDJPKAKPFAAAAAAANPBAALPBAAAAAAAAHPIAAAAJPEKPFAAAAAAANPBAAMPAAAAAAAAAJPEAAAAEPJKPFAAAAAAANPBAANOCGHHEAAAAJPFAAAADPMKPFAAAAAAANPBAAPPOLKNPMCAAFPKAAAAJPNKPFAAAAAAANPBAAHGBAAAFPNAAAKPKGGLLPMKPFAAAAAAAOPBAAAAAAAAALPEAAAFKLKFCPLIPHAAAAAACPOAAAAAAAAAALPEAAAAAAAAGPHDPNBAAAAAKPJAAFOJAAAABOPBACIFAAAANPBAIPNHEEGLPLBAABMPIDDFMPHAABNOFCELPGAAADJNPPNKFAAAAABHMPPNKEAAAACJOPOLEAA"], [59, 1, 3.83, "DIIIIFAACJLHAAAAHKLJCAAAAAAAAALGAAAAGOKKKHABOKHNHAALMHGLOBAAAAAAAALGAAAAHKAAAAAGMAAEOACPBAAAMGAAAAAAAALGBDBAHJAAAAAJJAAAPCDPAAAAAAAMFAAHJALJOOOCIJFHDAAJJAAAOEAOKCAAAAAMFAAHJALNBAKKJPOOPFAHLAABPFAFPPLFAAAMFAAHJALJAAFNFGAAHOABPIDMOEAABGMPNBAMFAAHJALGAADOAAAABPCAGOOGNEAAAAAENIAMFAAHJALGAADPAAAAAPDAAAAAPCAAAAAAHLAMFAAIJALGAAEOIEAADPBCFAAENAHLAAAAIKALGAAKJALJAAGMINEDMKACPFDNHACPJDDHOFAJLCFNKALNDCMIAJOOKBAAGOOIAAAELOPMFAACMPKFHAJFMPLB"], [59, 1, 3.617, "DIIIIIBAAGLKEAAAAAAAAAAAAAAAACPDAAAAGOKKKKBAIOHJPEAAAAAAAAAAAAAAACPDAAAAHMAAAAABPEAAJLAAADDAAAAAAAAAACPDCDBAHLAAAAADPAAAEOADONNOEAMHAACPACPIOOOCIKEHFAADPAAACPBKJAAIKAMHAACPACPLABMKJOPOPJABPDAAFPCLHAAAAAMHAACPACPGAAHNFHAAEPFAKNEFNPBHPKDAAAMHAACPACPDAAEOAAAAANIACLPMEPBAHNPMDAMHAACPACPDAAEPAAAAALJAAAAAEOAAAADLMAMHAACPACPDAAEOIFAABOHAGBAAJKAEAAADOALIAAFPACPGAAHMIOFDKOCALLDGPEANICCKLAJNCDLPBCPMCDOIAIOPLDAACMPNFAADLOOLCACMPMCLBCLFNPKB"], [59, 1, 4.696, "FLLLIAAKPLBAAAAAIOPLBAGFAAAFGAJLLKEAIKHHFAGMDKHAAAAGMDDKJAIHAAAHIAMIHIPDIFAAAALEACMAAAAKFAACJAIHAAAHIAMDAAKGJFAAAAMCAAOAAAAKFAAAAAIHAAAHIAMDAAIGJGHFAAMCAAOBAAAHMDAAAAIHAAAHIAMDAAMEKOKOHAKFACPBAAABMPMFAAIHAAAHIAMMLNJAFDADOAFNGLOBAAAAAEKPIAIHAAAHIAMIGHNEAAAANCAHLENAAAAAAAADPBIHAAAHIAMDAAELAAAANCAAABNAAAADAAAANCHJAAAIHAMDAACNMCABOAFDAEKAAAAOCAAAOBEMAAAMEAMDAAFMJKDJLAHKDLGAAAAJMEDJLAANIEINAAMIHHNHBLPMCABLPJAAAAABJOOLCAADMPMDAAJLLLGA"], [59, 1, 4.304, "FLLLLBADMPJAAAGNPNGAAJEAAADKAELLLKDAILHHHAANIDMGAENECGODAMFAAAENAFNHHKOBIHAAAADOAAFMAIIAAAHEAMFAAAENAFLAAAMFJGAAAAFLAACOAJIAAAAAAMFAAAENAFLAAALFJGGGBAFMAACPBFOEAAAAAMFAAAENAFLAABNCKOLNMADOBAEPBAKPNICAAMFAAAENAFOLLOHAFDAAMFAMKGLPBAADINOCAMFAAAENAFMGGINDAAAAIIACKKEPAAAAAAKJAMFAAAENAFLAAAGLAAAAIIAAAADNADBAAAGLALGAAAGLAFLAAAFNMDAAKGBIAAHJAOFAAAHKAIKAAAKIAFLAAAHLJLDGOCAOGDNEAINFDFOFACOHEHOCAFNHHIOFBLPNFAAENOHAAAIOPNGAAAENPMEAAELLLKFA"], [59, 3, 5.362, "HIHDAAAAHAAAGIIGABJKBAAAAAAAAAABLAAAOKLODAADPDAAMKKIAIKJJAAAAAAAAAABLAAANAAHHAAHKHAAMAAAAMBAMAACCAAAAAABLBDANAAFIAAKEKAAMAAAAMAALCGOOGCKABLBLNOFNAAIFAAMAMAAMFGAAMAAKDLBBKCKABLBPCDLOKLMAACKALCAOOPHANAAMDMAAACKABLBNAANOIJNEAFHAHFAIABOAJIGODJMCACKABLBLAANNAADLAINLNIAAAAMBDOMKDCLPFCKABLBLAANNAAANAMGGGLAAAALCAAALBAAFMCKABLBLAANNAABNBMAAAMCIAANBFAAMADAAMCLADLBNAANOHHMIEJAAAJENEGLAKGHJAMDDMANCILCOEFKLLLIAFFAAAFFFONDADONCAFOOEAIOGIBILOD"], [59, 3, 5.596, "HIHCAAACFAADIIIAAHKCAAFLJCAAAAAAMAAAOKLOBAAIMAAGMKKBENILADNGJLAAAAAAMAAANAAJEAALKBAGFAAAJFAMBHFAAMAAAAAAMBDANAAHFAAMHEAGEAAAKCAIEHEAAAALAAMAMMOFNAAKDADJEHAHGHCAKCAIFFLBAAALAAMAOEDLOKLLAAGGCKAHPOMAJEAKFBOOHAALAAMAOAANOIJOCAKDAMAEDAKDFLFOFAAIOKALAAMANAANNAAFIANLLOCAAAGGALNJFAAACOBLAAMAMAANNAACKBMGGKFAAAGGAAAJDAAAAJELAAMANAANNAAEJFIAAEIHBAHFDCALBKCAAKDLABNAOAANOHHNFIFAABMHJDNBGJFLAHLDFNALDHMAOGFKLLLHAIBAAAKBMOHABMODABKPNEAFOIJAJJOD"], [59, 2, 3.239, "LLLLLIDAAAAAAHLEAAAAFLLLLLHAAAINPLDAOLHHIMPEAAAABONLAAAAIOHHHHEAAKOFDLOBOIAAAAOJAAAAGOEPCAAAIMAAAAAABPGAABOHOIAAAANKAAAALKAOHAAAJLAAAAAADPDAAALLOIAAADPFAAACPEAJMAAAKKEHHCAADPDAAAKMONLLMOHAAAAINAADPDAALPNKMPEABOIAABNNOLGGHJOGAAAOHAAAMIAAFGAAAJOAAIPIGMMNOIAAAAGPCAEPPPPPPMAAAAAAAEPDAAGLKEJMOIAAAADPFAJLCCCCDPDAAAAAADPDAAAAAAMJOIAAAAHPDANGAAAAALIAOHAAAGPBAHEAACPEOLHHHJPKADPBAAAAAHNAKOGDFNJAAKNEDMMALLLLLKFAAGJAAAAAACLDBINPOIAAABKOOKBA"], [59, 2, 4.217, "LLLLHAAAAAIIAAACLLLLFAAJONDAAJCAAADKOIHIOJAAABONAAADNHHHDAINDHMAANDAAAENODAAFOAAAFMKEAAEKAAAAANFAAMDANDAAAENODAAEOAAAJIHJAAEKAAAAAPCAAKFANDAAAENODAAIKAAANEDNAAFKFHDAAPDAAJHANDAAAENOMLMMBAADOAAODAGPMLODAMGAAMIANDAAAENOIGHMKAAHJAAJIADFAAILAGOHJNHANDAAAENODAAANEALPPPPMAAAAADOAAHLHJGANDAAAENODAAAMGBODCCDPCAAAADOAAAAALEAMEAAAGLODAABOEELAAAALFIHAAFMAGDAAOBAJJAAAKIOIHHMNBJIAAAAHJFNEDMHAIMDILAAEPHEHOCLLLLICAKEAAAACJAIOOJAABLPMCAAAFNPMEA"], [59, 3, 6.087, "LLKDAAAJCABLLLCALOCACMPJAEEAAGDFLLIANHINAAAOFACMHHBFKFJAJHDMEGFAAIEHJHMGLAALBADJIACJAAAJDALAMAAEEGFAAIEHEADILAAKBAGFKADJAAAKCALANAAAAGFAAIEHEADJLAALAAKCLADJHDAKCALBKHAAAGFAAIEHEAFGOLNHAAMAJCEPLOBJEANBDONEAGFAAIEHMLNBNGHMBBLAGFCEAIFEMIOBACJPDGFAAIEHJGKHLAAHFEPPPIAAAEHAIIKAAAAGJGGAAIEHEAALLAAFGHGCDKAAAEHAAAKACAACKFGAAJDHEAALLAAHFKBAALFGAGGECALBNAAEJDJAANBHEAAMNHHNCLAAAKEMDMCGIGIAMHDLFANFHMAHJHKJLLLFAIAAAGDJOIABMNBADMPJAAFONCAFLLJB"], [63, 0, 1.435, "AAABGKNOPPOMJEAAAAAAAAEJMOOPPOMKHBAAABHOPLGDCCEJPPMDAAAAEOPOIFDCDEIOPPIAALPPIAAAAAAAEGFDAAADNOODAAAAAAAFPPPDFPPNAAAAAAAAAAAAAAAAAAAAAAAAAAADPPPDKPPJBFJKLLKJGBAAAAAAAAAAAAAAAAEMPPJAMPPLOLHFFGINPOKCAAAAAAAAALLMMONKHBAANPPPEAAAAAAAJPPOBAAAAAAAAHHHIJMPNJEALPPLAAAAAAAABPPPFAAAAAAAAAAAAAADMPPHGPPNAAAAAAAABPPPEAADEFEAAAAAAAAACPPNANPPIAAAAAAAIPPOAAAIPPOCAAAAAAAALPPKACKPPKFDCDFKPPMEAAABHPPOIFDDDEHNPPMCAAACILOPPPOMIDAAAAAAABGKMOPPPONLIDAA"], [63, 0, 2.391, "AAELOPOKCAAAAGLOPOMHAAAALLAAAAAAACLJAHPKECFNOCAAJPKEDEKPLAAAPPAAAAAAADPLDPKAAAADGBACOLAAAAANPCAAPPAAAAAAADPLIPEAAAAAAAAAAAAAAAAMPCAAPPAAAAAAADPLLPBGKLKGBAAAAAAAAAFPLAAAPPAAAAAAADPLNPMKGGJPNBAAAAALMONGAAAAPPAAAAAAADPLOPHAAAAGPHAAAAAHHJNNGAAAPPAAAAAAADPLMPCAAAABPKAAAAAAAAALPFAAPPAAAAAAAEPLJPEAAAABPKACFDAAAAAGPIAANPCAAAAAAHPJEPKAAAAFPHAFPLAAAAAJPHAAIPJAAAAABNPEAKPJDCGOOCAAMPJEDEIPNBAABMPIFDEHNPHAAAGMOPNJCAAAAHMOPOMIBAAAAAGMOPONJDAA"], [63, 0, 2.413, "ILDAAAAAAAKLBAAAAINPOLFAAAABINPPNJCAKPFAAAAAAANPBAABMNFCELPGAABNPGDDHPOCKPFAAAAAAANPBAAIPEAAABGEAAGOHAAAAIPHKPFAAAAAAANPBAANOAAAAAAAAAAAAAAAAHPHKPFAAAAAAANPBABPLDJLLICAAAAAAAAACNOCKPFAAAAAAANPBADPMMHFHNPFAAAAAGLNOJCAKPFAAAAAAANPBAEPPCAAACOOBAAAAEHIMOJBKPFAAAAAAAOPBACPMAAAAAKPDAAAAAAAAGPKIPHAAAAAACPOAAAOOAAAAALPDADFBAAAABPNDPNBAAAAAKPJAAAJPEAAABOOAAKPGAAAAEPMAIPNHEEGLPLBAAACNNECEMPGAADOOGDDGNPFAADJNPPNKFAAAAAABJOPOLEAAAACJNPPNKDA"], [63, 1, 3.809, "ACJLGAAAEKLGAAABILLJCAAAAAAAAALGAAAABNJHOFAEPIHOHABNLGGLOBAAAAAAAALGAAAAGLAAFGAKIAAGNAFNAAAAMGAAAAAAAALGBDBALGAAAAACBAAENAGMAAAAAAAMFAAHJALJOOOCNFJLGAAAAAAJKACPIBAAAAAMFAAHJALNBAKKOMJJPFAAAIMNBAAIPPLFAAAMFAAHJALJAAFNOIAAHLAAAILOEAAABHNPNBAMFAAHJALGAADOOFAAEOAAAAAGNAAAAAAENIAMFAAHJALGAADPMFAADOABAAABPCAAAAAAHLAMFAAIJALGAAEOJIAAGMAMGAACPBKIAAAAIKALGAAKJALJAAGMDOFDNHAHNEDLMAFPHDDHOFAJLCFNKALNDCMIAGOOJAAAIOPLCAAFMPPMFAACMPKFHAJFMPLB"], [63, 1, 3.596, "ABILIBAAAHLKFAAAAAAAAAAAAAAAACPAAAAABNLGMLAAMNHIPEAAAAAAAAAAAAAAACPAAAAAGNAABJAEPCAAJKAABDDAAAAAAAAAACPACDBALHAAAAABDAAAHKADONONCAMFAAEPACPHOOOCNFHLJBAAAAABMHAKHAAJHAMFAAEPACPKABMKOMLIOLAAACKOLAALGAAAAAMFAAEPACPEAAHNOKAACPCAACKNOCAHPJDAAAMFAAEPACPBAAEOOGAAANFAAAAAJLAAIOPLBAMFAAEPACPAAAEPMGAAAMFABAAAEOAAAAEMJAMFAAFPACPBAAEOJLAABODGOBAAFNAEAAAGLALGAAHPACPEAAHMDPHDKNACOKDENJANHBCLIAJLCDMPBCPLCDOIAFNPMDAADLPOKBADMPOKBACMPMELBCLENPKB"], [63, 1, 4.674, "AIOMBABLPLBAAAABKOOLBAGFAAAFGAJLLKEAEMDJIAKJDLIAAAAILDDKJAIHAAAHIAMIHIPDJFABEANBAELAAAAMDAACJAIHAAAHIAMDAAKGMCAAAAAAADLAAAAMDAAAAAIHAAAHIAMDAAIGNELIAAAAAIIAAAAJLCAAAAIHAAAHIAMDAAMEOLGMHAAEMLBAAAACNPLFAAIHAAAHIAMMLNJAOEADMAACINFAAAAAAFKPIAIHAAAHIAMIGHNEOBAAOAAAADMAAAAAAAADPBIHAAAHIAMDAAELMCAAOAEAAAOAAAADAAAANCHJAAAIHAMDAACNKFADMAPBACNAAABOBAAAOBEMAAAMEAMDAAFMFMDKIALJDKKAAAALKDDJLAANIEINAAMIHHNHAJPLBACMPLCAAAACLOOLCAADMPMDAAJLLLGA"], [63, 1, 4.283, "AGOOFAAENPKBAAIOPNFAAJEAAADKAELLLKDACNEFOBBOGDMIAGNECGPDAMFAAAENAFNHHKOBIIAAFBEKAAFLAKGAAAIEAMFAAAENAFLAAAMFLEAAAAAAAAELAKGAAAAAAMFAAAENAFLAAALFNFKKDAAAAAJIAHNEAAAAAMFAAAENAFLAABNCOMGJOBAAHNLBABLPNIBAAMFAAAENAFOLLOHAOGAAMFAAEIOFAAADINOCAMFAAAENAFMGGINDNEAAJHAAAAEMAAAAAAMJAMFAAAENAFLAAAGLMFAAJGCDAAAOADAAAAHLALGAAAGLAFLAAAFNIIAAMFGKAACNAODAAAJKAIKAAAKIAFLAAAHLDNEGOBCOGDLKAJNEDFOFACOHEHOCAFNHHIOFAHONEAAFNPLCABJOPNFAAAENPMEAAELLLKFA"], [63, 3, 5.362, "HIHDAAAAHAAAAIKCABJKCAAAAAAAAAABLAAAOKLODAADPDAAGLIKAJKIMAAAAAAAAAABLAAANAAHHAAHKHAALBAIANAANBACCAAAAAABLBDANAAFIAAKEKAAMAAAACAALBGOOGCKABLBLNOFNAAIFAAMAMABLHKCAAABMALBBKCKABLBPCDLOKLMAACKALCBNLKKAAGNGAMAAACKABLBNAANOIJNEAFHAHFCOAANAAFMJAJMCACKABLBLAANNAADLAINLNIBMAALBAAAMBCLPFCKABLBLAANNAAANAMGGGLAMAALBBAAJEAAFMCKABLBLAANNAABNBMAAAMAMAAMBNAAKDDAAMCLADLBNAANOHHMIEJAAAJDJHFLAMGEOBMDDMANCILCOEFKLLLIAFFAAAFFBNODADNOGAFOOEAIOGIBILOD"], [63, 3, 5.596, "HIHCAAACFAAAELFAAHLDAAFLJCAAAAAAMAAAOKLOBAAIMAAANHNAFMHNADNGJLAAAAAAMAAANAAJEAALKBAEIAGBJEALDHFAAMAAAAAAMBDANAAHFAAMHEAHEAAACAAJDHEAAAALAAMAMMOFNAAKDADJEHAIFLFAAAAMBFLBAAALAAMAOEDLOKLLAAGGCKAJMINAADMIABOOHAALAAMAOAANOIJOCAKDAMAJGAIEADLLAAAIOKALAAMANAANNAAFIANLLOCJDAGGAAALDAAACOBLAAMAMAANNAACKBMGGKFIEAGGBAAHGAAAAJELAAMANAANNAAEJFIAAEIGGAHELCAIFKCAAKDLABNAOAANOHHNFIFAABMCMDMBHKENCHLDFNALDHMAOGFKLLLHAIBAAAKAIPHABLOHABKPNEAFOIJAJJOD"], [63, 2, 3.239, "LLLLLIDAAAAAAHLEAAAAACKOOKBAABJOPMFAOLHHIMPEAAAABONLAAAAAMLDDMIAALNFDJPEOIAAAAOJAAAAGOEPCAAAGOBAADEABOFAAANJOIAAAANKAAAALKAOHAAAKKAAAAAAAAAAAANJOIAAADPFAAACPEAJMAAAMIFKLGAAAAAAAEPFONLLMOHAAAAINAADPDAAONLGHOHAAAAIMNFAOLGGHJOGAAAOHAAAMIAAONAAAHOAAAAFIMMCOIAAAAGPCAEPPPPPPMAANJAAADPDAAAAAAMLOIAAAADPFAJLCCCCDPDALLAAADPCBFBAAAIOOIAAAAHPDANGAAAAALIAHOBAAGOAEPEAAAKNOLHHHJPKADPBAAAAAHNABOKDENIAANNFDHPHLLLLLKFAAGJAAAAAACLDADLPOJAAABJOPNHA"], [63, 2, 4.217, "LLLLHAAAAAIIAAAACMPKAABJONFAAJCAAADKOIHIOJAAABONAAAALIDLHAJMDGOBANDAAAENODAAFOAAAFMKEAACNAACDAMEAAMEANDAAAENODAAEOAAAJIHJAAFJAAAAAAAAALEANDAAAENODAAIKAAANEDNAAHIHLHAAAAABNBANDAAAENOMLMMBAADOAAODAINIGNGAAALOFAANDAAAENOIGHMKAAHJAAJIAILAAFMAAAHKMAANDAAAENODAAANEALPPPPMAHJAADOAAAAALGANDAAAENODAAAMGBODCCDPCGKAADOAFAAAIIAMEAAAGLODAABOEELAAAALFCNAAFMAPDAAJHAJJAAAKIOIHHMNBJIAAAAHJAMHDMHAKMDFODAEPHEHOCLLLLICAKEAAAACJADNPKAABKOOGAAAFNPMEA"], [63, 3, 6.087, "LLKDAAAJCAADOKAALOEACMPJAEEAAGDFLLIANHINAAAOFAALELCGJELAJHDMEGFAAIEHJHMGLAALBADJIABLADBJCALAMAAEEGFAAIEHEADILAAKBAGFKADIAAAAAALANAAAAGFAAIEHEADJLAALAAKCLAEIKGAAABLAKHAAAGFAAIEHEAFGOLNHAAMAJCFNGNCAENEADONEAGFAAIEHMLNBNGHMBBLAGFFJAGGADJJAACJPDGFAAIEHJGKHLAAHFEPPPIFHAEHAAALAAAAGJGGAAIEHEAALLAAFGHGCDKDIAEHEAAKBCAACKFGAAJDHEAALLAAHFKBAALCLAGFLCALCNAAEJDJAANBHEAAMNHHNCLAAAKBMELCHJEMAMHDLFANFHMAHJHKJLLLFAIAAAGDEOJABMOFADMPJAAFONCAFLLJB"]];
+let special=null;
+function cellsOf(img){
+ const {width:w,height:h,data}=img;
+ const black=(x,y)=>data[4*(y*w+x)]<115;
+ function peaks(count,test){
+ let out=[],last=-9;for(let i=0;i<count;i++)if(test(i)){if(i-last>3)out.push(i);else out[out.length-1]=Math.round((out.at(-1)+i)/2);last=i}return out
+ }
+ let xs=peaks(w,x=>{let n=0;for(let y=0;y<h;y++){n=black(x,y)?n+1:0;if(n>Math.max(24,h*.16))return true}});
+ if(xs.length<2||xs.length>30)return [];
+ return xs.slice(1).map((end,c)=>{
+ let x=xs[c],ys=peaks(h,y=>{let n=0;for(let i=x;i<end;i++)n+=black(i,y);return n>(end-x)*.84});
+ return ys.slice(1).map((b,i)=>{
+ let y=ys[i],code=recognizeCell(img,x,y,end,b);
+ return {x,end,y,b,code}
+ })
+ })
+}
+function balconyGrid(img){
+ let cols=cellsOf(img);
+ if(!cols.flat().some(t=>t.code?.[1]>=2)||cols.some(ar=>!ar.length||ar.some(z=>!z.code)))return null;
+ let anchor=cols.reduce((a,b)=>a.at(-1).b-a[0].y>=b.at(-1).b-b[0].y?a:b);
+ let coord=new Map(),step=z=>z.code[1]%2?1350:2475;
+ let d=0;for(let z of anchor){coord.set(z.y,d);d+=step(z);coord.set(z.b,d)}
+ let uid=0,items=[],ws=[];
+ for(let [c,col] of cols.entries()){
+ let main=col.find(z=>z.code[1]<2)||col[0],k=main.code[0];ws.push(unitDB[k]);
+ let marks=[col[0].y,...col.map(z=>z.b)],shifts=[],q=0;
+ for(let i=0;i<marks.length;i++){
+ for(let [t,num] of coord)if(Math.abs(t-marks[i])<=4)shifts.push(num-q);
+ if(i<col.length)q+=step(col[i])}
+ if(!shifts.length)return null;
+ let top=shifts.sort((a,b)=>shifts.filter(e=>e===b).length-shifts.filter(e=>e===a).length)[0];
+ for(let z of col){if(z.code[1]<2&&z.code[0]!==k)return null;
+ items.push({id:++uid,c,y:top,end:top+step(z),ba:z.code[1]>=2,name:(z.code[1]>=2?'BA':'U')+k+(z.code[1]%2?' Sub':'')});top+=step(z)}
+ }
+ let start=Math.min(...items.map(o=>o.y));for(let o of items){o.y-=start;o.end-=start}
+ let ys=[...new Set(items.flatMap(o=>[o.y,o.end]))].sort((a,b)=>a-b);
+ let xs=[0];for(let w of ws)xs.push(xs.at(-1)+w+gap);
+ return {items,ys,xs}
+}
+function useMixed(g){
+ special=g;ratios=null;signature='';$('manual').open=false;$('autoPanel').hidden=true;
+ $('tarp').checked=false;$('offset').checked=true;$('bg').checked=false;
+ for(let [axis,size,field] of [[g.xs,'w','xs'],[g.ys,'h','ys']]){$(size).value=axis.at(-1)-gap;$(field).value=axis.slice(1,-1).map(v=>v-half).join(', ')}
+ $('floor').value='ชั้นบนสุด • เว้นระเบียง BA';run(true)
+}
+
+function recognizeCell(img,x,y,r,b){
+ let {width:w,data}=img,dx=Math.max(2,Math.round((r-x)*.018)),dy=Math.max(2,Math.round((b-y)*.065));
+ let foreground=[],dark=0,all=0;
+ for(let j=y+dy;j<b-dy;j++)for(let i=x+dx;i<r-dx;i++){let p=(j*w+i)*4;dark+=data[p]+data[p+1]+data[p+2]<375;all++}
+ for(let j=y+dy;j<b-dy;j++)for(let i=x+dx;i<r-dx;i++){
+ let p=(j*w+i)*4;
+ if(dark>all/2?Math.min(data[p],data[p+1],data[p+2])>145:Math.max(data[p],data[p+1],data[p+2])<145)foreground.push([i,j])
+ }
+ if(foreground.length<14||foreground.length>all*.55)return null;
+ let l=r,t=b,u=x,v=y;
+ for(let [i,j] of foreground){l=Math.min(l,i);u=Math.max(u,i);t=Math.min(t,j);v=Math.max(v,j)}
+ let W=u-l+1,H=v-t+1;
+ if(W/H<.95||H<6||W/H>6.6)return null;
+ let features=new Float32Array(36*12);
+ for(let [i,j] of foreground)features[Math.floor((i-l+.5)*36/W)+36*Math.floor((j-t+.5)*12/H)]+=432/(W*H);
+ for(let i=0;i<432;i++)features[i]=Math.min(1,features[i]);
+ let scores={};
+ for(let [code,sub,ratio,model] of glyphs){
+ let diff=Math.abs(Math.log(W/H/ratio));if(diff>.40)continue;
+ let loss=0;for(let i=0;i<432;i++)loss+=(features[i]-(model.charCodeAt(i)-65)/15)**2;
+ let key=code+'-'+sub;scores[key]=Math.min(scores[key]??1,loss/432+diff*.17)
+ }
+ let sorted=Object.entries(scores).sort((a,b)=>a[1]-b[1]);
+ if(!sorted.length||sorted[0][1]>.205||sorted[1]&&sorted[1][1]-sorted[0][1]<.009&&!(sorted[0][0].endsWith('-3')&&sorted[1][0].endsWith('-3')))return null;
+ let [code,sub]=sorted[0][0].split('-');return [+code,+sub]
+}
+function readGrid(img,rat){
+ let [xx,yy]=rat.map((r,i)=>[0,...r.map(p=>Math.round(p*(i?img.height:img.width))),i?img.height:img.width]);
+ let columns=xx.slice(1).map(()=>[]),lines=yy.slice(1).map(()=>[]);
+ lines.forEach((line,j)=>columns.forEach((col,i)=>{
+ let result=recognizeCell(img,xx[i],yy[j],xx[i+1],yy[j+1]);
+ if(result){col.push(result[0]);line.push(result[1]%2?1339:2464)}
+ }));
+ function vote(arr){let win=arr.find(t=>arr.filter(x=>x===t).length>arr.length/2);return win||0}
+ return [columns.map(vote),lines.map(vote)]
+}
+let picked=null;
+function applyGrid(){
+ if(!picked||picked.flat().includes(0))return;
+ let [xs,ys]=picked;
+ for(let i of [0,1]){
+ let sum=0,mid=[],arr=i?ys:xs.map(k=>unitDB[k]);
+ arr.forEach((length,j)=>{if(j){mid.push(sum+half);sum+=gap}sum+=length});
+ $(['w','h'][i]).value=sum;$(['xs','ys'][i]).value=mid.join(', ')
+ }
+ $('tarp').checked=false;$('offset').checked=true;
+ $('review').textContent='ขนาดรวม '+$('w').value+' × '+$('h').value+' มม. รวมรอยต่อ 11 มม.';
+ $('manual').open=false;signature='';if(!run(true))$('manual').open=true
+}
+function autoCrop(){report(false);page("planTab");special=null;
+ let mixed=balconyGrid(pixels);if(mixed){useMixed(mixed);return}
+ picked=readGrid(pixels,ratios);$('autoPanel').hidden=false;$('manual').open=false;
+ let unknown=picked.flat().includes(0);
+ $('review').textContent=unknown?'เลือกเฉพาะช่องที่อ่านไม่ได้ ระบบจะคำนวณต่อให้ทันที':'';
+ $('autoOptions').open=unknown;
+ $('choices').innerHTML=picked.map((arr,i)=>'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'+arr.map((v,j)=>'<label style="margin:2px 0">'+(i?'แถว ':'คอลัมน์ ')+(j+1)+'<select style="padding:5px;'+(!v?'border-color:#e99421':'')+'" onchange="picked['+i+']['+j+']=+this.value;this.style.borderColor=\'\';applyGrid()">'+(!v?'<option disabled selected value="0">เลือกรุ่น</option>':'')+(i?[2464,1339]:Object.keys(unitDB)).map(k=>'<option value="'+k+'" '+(+k===v?'selected':'')+'>'+(i?(k===1339?'Sub':'Full'):'U'+k)+'</option>').join('')+'</select></label>').join('')+'</div>').join('<hr>');
+ $('autoLabel').textContent=unknown?'ตรวจรุ่น Unit':'ตรวจรุ่น • '+picked[0].map(k=>'U'+k).join(' / ')+' • Sub '+picked[1].filter(v=>v===1339).length+' แถว';
+ $('note').textContent=unknown?'ยังไม่สรุป BOM จนกว่าจะระบุรุ่นครบ':'';
+ if(!unknown)applyGrid();else $('autoPanel').scrollIntoView?.({block:'nearest'})
+}
+
+function trimGrid(img){
+ let {width:w,height:h,data}=img;
+ function range(v){
+ let n=v?w:h,m=v?h:w,lo=n,hi=0;
+ for(let i=0;i<n;i++){
+ let score=0;for(let j=0;j<m;j++){let p=(v?j*w+i:i*w+j)*4;if(Math.max(data[p],data[p+1],data[p+2])<130)score++}
+ if(score>m*.13){lo=Math.min(lo,i);hi=i}
+ }
+ return hi-lo>n*.64?[lo,hi-lo+1]:[0,n]
+ }
+ let [x,u]=range(true),[y,v]=range(false);return [x,y,u,v]
+}
+function detect(){
+let [x,y,w,h]=box;if(Math.min(w,h)<20)return alert('กรุณาครอปให้ใหญ่ขึ้น')
+let a=document.createElement('canvas');a.width=w;a.height=h;let g=a.getContext('2d');g.fillStyle='white';g.fillRect(0,0,w,h);g.drawImage(img,-x,-y,cv.width,cv.height);let [dx,dy,dw,dh]=trimGrid(g.getImageData(0,0,w,h));let cropped=g.getImageData(dx,dy,dw,dh);w=a.width=dw;h=a.height=dh;g.putImageData(cropped,0,0);photo=a.toDataURL();let data=cropped.data;
+pixels=g.getImageData(0,0,w,h);signature='';$('units').replaceChildren();$('status').textContent='';$('scope').value='top';ratios=[scan(data,w,h,true),scan(data,w,h,false)];$('dlg').close();$('bgLabel').classList.remove('hide');$('recrop').classList.remove('hide');$('bg').checked=true;$('floor').value='ชั้นบนสุดจากภาพ';$('w').value='';$('h').value='';$('xs').value=$('ys').value='';
+$('rotInfo').textContent=$('sewView').innerHTML=$('fabric').textContent=$('risk').textContent=$('pieces').innerHTML='';plan.setAttribute('viewBox','0 0 '+w+' '+h);plan.innerHTML='<image width="'+w+'" height="'+h+'" href="'+photo+'"/>';$('title').textContent='รอขนาดจริง';$('bom').innerHTML=$('cuts').innerHTML=$('sheet').innerHTML='';$('total').textContent='—';$('pct').textContent='100%';autoCrop()}
+for(let id of ['w','h'])$(id).oninput=()=>{if(ratios&&+$('w').value>=1339&&+$('h').value>=1339){scale();run(true)}}
+for(let id of ['xs','ys'])$(id).oninput=()=>ratios=null;
+$('manual').oninput=()=>{$('autoPanel').hidden=true};
+for(let id of ['w','h','xs','ys','floor'])$(id).onchange=()=>{if($('w').value&&$('h').value)run()}
+function exampleBA(){sample();useMixed({"items":[{"id":1,"c":0,"y":0,"end":1350,"ba":true,"name":"BA45 Sub"},{"id":2,"c":0,"y":1350,"end":2700,"ba":false,"name":"U45 Sub"},{"id":3,"c":0,"y":2700,"end":5175,"ba":false,"name":"U45"},{"id":4,"c":0,"y":5175,"end":7650,"ba":false,"name":"U45"},{"id":5,"c":0,"y":7650,"end":10125,"ba":false,"name":"U45"},{"id":6,"c":0,"y":10125,"end":12600,"ba":false,"name":"U45"},{"id":7,"c":0,"y":12600,"end":15075,"ba":false,"name":"U45"},{"id":8,"c":0,"y":15075,"end":17550,"ba":false,"name":"U45"},{"id":9,"c":0,"y":17550,"end":20025,"ba":false,"name":"U45"},{"id":10,"c":0,"y":20025,"end":21375,"ba":false,"name":"U45 Sub"},{"id":11,"c":1,"y":2700,"end":5175,"ba":false,"name":"U45"},{"id":12,"c":1,"y":5175,"end":7650,"ba":false,"name":"U45"},{"id":13,"c":1,"y":7650,"end":10125,"ba":false,"name":"U45"},{"id":14,"c":1,"y":10125,"end":12600,"ba":false,"name":"U45"},{"id":15,"c":1,"y":12600,"end":15075,"ba":false,"name":"U45"},{"id":16,"c":2,"y":4950,"end":6300,"ba":true,"name":"BA54 Sub"},{"id":17,"c":2,"y":6300,"end":7650,"ba":false,"name":"U54 Sub"},{"id":18,"c":2,"y":7650,"end":10125,"ba":false,"name":"U54"},{"id":19,"c":2,"y":10125,"end":12600,"ba":false,"name":"U54"},{"id":20,"c":2,"y":12600,"end":15075,"ba":false,"name":"U54"},{"id":21,"c":3,"y":5175,"end":7650,"ba":false,"name":"U45"},{"id":22,"c":3,"y":7650,"end":10125,"ba":false,"name":"U45"},{"id":23,"c":3,"y":10125,"end":12600,"ba":false,"name":"U45"},{"id":24,"c":3,"y":12600,"end":15075,"ba":false,"name":"U45"},{"id":25,"c":4,"y":5175,"end":7650,"ba":false,"name":"U45"},{"id":26,"c":4,"y":7650,"end":10125,"ba":false,"name":"U45"},{"id":27,"c":4,"y":10125,"end":12600,"ba":false,"name":"U45"}],"ys":[0,1350,2700,4950,5175,6300,7650,10125,12600,15075,17550,20025,21375],"xs":[0,4725,9450,15075,19800,24525]})}
+function test54(){$('tarp').checked=false;$('offset').checked=true;
+sample();$('floor').value='U54 • ชั้นบนสุด • 3 Sub + 14 Full';
+$('w').value=16864;$('h').value=13714;$('xs').value='5619.5, 11244.5';$('ys').value='1344.5, 3819.5, 6294.5, 8769.5, 11244.5';
+run(true);mask[16]=true;run(true);$("manual").open=false
+}
+function filterHelp(){
+ let q=$('findHelp').value.trim().toLowerCase(),count=0;
+ for(let item of document.querySelectorAll('#how details')){
+ item.hidden=!!q&&!item.textContent.toLowerCase().includes(q);item.open=!!q&&!item.hidden;if(!item.hidden)count++}
+ $('emptyHelp').hidden=count>0
+}
+function showGuide(){
+ $('findHelp').value='';filterHelp();let focus=$(({sewTab:'fabricHelp',bomTab:'materialsHelp'})[document.body.dataset.page]||'intro');
+ focus.open=true;$('help').showModal();$('help').scrollTop=0;
+ if(focus.id!=='intro')$('help').scrollTop=focus.offsetTop-95
+}
+function makeZip(files){
+ const enc=new TextEncoder(),parts=[],dir=[],now=new Date(),time=now.getHours()*2048+now.getMinutes()*32+(now.getSeconds()>>1),date=(now.getFullYear()-1980)*512+(now.getMonth()+1)*32+now.getDate();
+ let offset=0;
+ function put(arr){let a=[];for(let [v,n] of arr)for(let i=0;i<n;i++)a.push(v>>>(i*8)&255);return Uint8Array.from(a)}
+ for(let [name,value] of Object.entries(files)){
+ let k=enc.encode(name),d=value instanceof Uint8Array?value:enc.encode(value),crc=-1;
+ for(let v of d){crc^=v;for(let b=0;b<8;b++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ let common=[[20,2],[2048,2],[0,2],[time,2],[date,2],[~crc,4],[d.length,4],[d.length,4],[k.length,2],[0,2]];
+ let h=put([[0x04034b50,4],...common]);parts.push(h,k,d);
+ dir.push(put([[0x02014b50,4],[20,2],...common,[0,2],[0,2],[0,2],[0,4],[offset,4]]),k);
+ offset+=h.length+k.length+d.length
+ }
+ let n=dir.length/2;
+ return new Blob([...parts,...dir,put([[0x06054b50,4],[0,2],[0,2],[n,2],[n,2],[dir.reduce((s,x)=>s+x.length,0),4],[offset,4],[0,2]])],{type:'application/zip'})
+}
+function shareHTML(){
+ let state={special,fields:Object.fromEntries(['floor','w','h','xs','ys','scope','rotate','seam','houseID','partPlace','assign'].map(k=>[k,$(k).value])),mask,offset:$('offset').checked,showU:$('showU').checked};
+ return shellText.replace('<html lang="th"','<html lang="th" data-job="'+encodeURIComponent(JSON.stringify(state))+'"')+'<script>'+programText+'<\/script></html>'
+}
+const xml=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const lltHeader=['House_ID','Unit(XX)','Part_ID','Qty','Method','Place','Station','Position'];
+function lltRows(){
+ const house=$('houseID').value.trim(),loc=$('partPlace').value.trim(),assignment=$('assign').value;
+ if(!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(house)||/^[=+@-]|[,\r\n"]/.test(loc))throw Error('ตรวจ House_ID และ Position ก่อนส่งออก');
+ let grouped=new Map();
+ for(let [k,x,y,w,h] of boards){
+ let unit=assignment==='split'?null:Number(assignment),best=0;
+ if(assignment==='split')for(let [id,a,b,u,v] of activeUnits){
+ let area=Math.max(0,Math.min(x+w,a+u)-Math.max(x,a))*Math.max(0,Math.min(y+h,b+v)-Math.max(y,b));
+ if(area>best){unit=id;best=area}
+ }
+ if(unit===null||!Number.isInteger(unit)||unit>99||unit<0)throw Error('กำหนด Unit สองหลักก่อนส่งออก');
+ let key=String(unit).padStart(2,'0')+','+parts[k][1];
+ grouped.set(key,(grouped.get(key)||0)+1)
+ }
+ return [...grouped.keys()].sort().map(key=>[house,...key.split(','),grouped.get(key),'','','',loc])
+}
+function lltText(){return [lltHeader,...lltRows()].map(r=>r.join(',')).join('\r\n')+'\r\n'}
+function upPreview(){
+ try{
+ let entries=lltRows();
+ $('lltsum').textContent=entries.length+' รายการ • '+entries.reduce((a,r)=>a+r[3],0)+' แผ่น';
+ $('lltdata').innerHTML=[lltHeader,...entries].map(r=>'<tr>'+r.map(t=>'<td>'+xml(t)+'</td>').join('')+'</tr>').join('');
+ }catch(e){$('lltsum').textContent=e.message;$('lltdata').innerHTML=''}
+}
+function lltOpen(){
+ if(!run()||!activeUnits.length)return alert('เลือก Unit ที่ต้องการก่อน');
+ upPreview();$('lltBox').showModal()
+}
+function lltSave(){
+ try{download('lltfileup.csv',lltText(),'text/csv;charset=utf-8');$('lltBox').close()}catch(e){alert(e.message)}
+}
+
+function workbook(){
+ const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',type='application/vnd.openxmlformats-officedocument.spreadsheetml.',book={},S=sewing(),f=(formula,v)=>({formula,v});
+ let sheets=[
+ ['BOM',[20,26,16,16,17],[['IM','ขนาดแผ่น (มม.)','เต็มแผ่น','ตัดปลาย','รวม (แผ่น)'],...totals().map(([id,size,a,b,c],i)=>[id,size,a,b,f('C'+(i+2)+'+D'+(i+2),c)]),['รวม','','','',f('SUM(E2:E4)',boards.length)]]],
+ ['CutList',[38,18,16,12,15,12,12,19,20],[['แนว (มม.)','IM','ยาว (มม.)','เต็ม','ปลาย (มม.)','รวม','หมุน','ช่วงต่อแผ่น','กว้างข้ามแนว'],...rows]],
+ ['Units',[12,21,19,19,18,18],[['Unit','รุ่น','Keta (มม.)','Tsuma (มม.)','X จากซ้าย','Y จากบน'],...activeUnits.map(([id,x,y,w,h])=>[id,modelName(w,h),w,h,x,y])]],
+ ['Sewing',[18,19,18,16,18,18,15,15],[['ชิ้น','ยาวหลังเย็บ','กว้างหลังเย็บ','เผื่อต่อขอบ','ยาวตัด','กว้างตัด','ต่อหัว','ต่อท้าย'],...[[ 'A (กรอบ)',S.width-2*S.s,S.height-2*S.s,S.s,'',''],...S.sides.map(t=>[t.id,t.len,120,S.s,...[t.p,t.q].map(z=>z.ids.find(i=>i!==t.id))])].map(([id,l,w,d,p,q],i)=>[id,l,w,d,f('B'+(i+2)+'+2*D'+(i+2),l+2*d),f('C'+(i+2)+'+2*D'+(i+2),w+2*d),p,q])]],
+ ['Project',[30,80],[['หัวข้อ','รายละเอียด'],['ชื่อแบบ',$('title').textContent],['ขอบเขต',summary],['ขนาดรวม (มม.)',W+' × '+H],['เว้น Unit',skipped.map(a=>a[4]).join(', ')||'—'],['รอยต่อ (มม.)',gap],['แนววาง',$('rotInfo').textContent],['การปิดคลุม',$('risk').textContent],['ผ้าใบ',$('fabric').textContent],['หมายเหตุ','ขยายขอบ 36 มม. ใช้แบบ PDF ตรวจช่องเว้าและคู่เย็บก่อนตัด']]]];
+ sheets.push(['LLT',[20,14,22,12,16,16,16,22],[lltHeader,...lltRows()]]);let types='',links='',list='';
+ sheets.forEach(([name,widths,data],i)=>{
+ let n=i+1,path='worksheets/sheet'+n+'.xml';
+ types+='<Override PartName="/xl/'+path+'" ContentType="'+type+'worksheet+xml"/>';
+ list+='<sheet name="'+name+'" sheetId="'+n+'" r:id="s'+n+'"/>';links+='<Relationship Id="s'+n+'" Type="'+rel+'/worksheet" Target="'+path+'"/>';
+ book['xl/'+path]='<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+data.map((row,r)=>'<row r="'+(r+1)+'" ht="'+(r?name==='Project'?38:23:30)+'" customHeight="1">'+row.map((val,j)=>'<c r="'+String.fromCharCode(65+j)+(r+1)+'" s="'+(!r?1:r%2?2:0)+'" '+(typeof val==='string'?'t="inlineStr"><is><t>'+xml(val)+'</t></is>':typeof val==='number'?'><v>'+val+'</v>':'><f>'+val.formula+'</f><v>'+val.v+'</v>')+'</c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+widths.length)+(data.length-(i===0?1:0))+'"/></worksheet>'
+ });
+ book['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+type+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+type+'styles+xml"/>'+types+'</Types>';
+ book['_rels/.rels']='<Relationships xmlns="'+pkg+'"><Relationship Id="w" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+ book['xl/workbook.xml']='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+list+'</sheets></workbook>';
+ book['xl/_rels/workbook.xml.rels']='<Relationships xmlns="'+pkg+'">'+links+'<Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>';
+ book['xl/styles.xml']='<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF173451"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF5FF"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3">'+[0,2,3].map(k=>'<xf xfId="0" numFmtId="0" borderId="0" fontId="'+(k===2?1:0)+'" fillId="'+k+'" applyFill="1" applyFont="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ return makeZip(book)
+}
+function pagesForPrint(){
+ let title=xml($('title').textContent),body='<svg xmlns="http://www.w3.org/2000/svg" width="2800" height="1980" viewBox="0 0 1400 990" font-family="Arial, Noto Sans Thai, Tahoma, sans-serif"><rect width="1400" height="990" fill="white"/>';
+ function head(t,n){return body+'<rect width="1400" height="78" fill="#142d4b"/><text x="38" y="49" font-size="28" fill="white">BoardPlan   /   '+t+'</text><text x="1360" y="49" font-size="19" fill="white" text-anchor="end">'+title+'     •     '+n+'</text>'}
+ let layout=head('ผังวางแผ่นฟิวเจอร์บอร์ด','01')+'<svg x="32" y="96" width="1336" height="820" viewBox="'+view().join(' ')+'">'+svg(true)+'</svg><text x="40" y="958" font-size="21">'+xml(summary)+'   |   '+xml($('risk').textContent)+'</text></svg>';
+ let bom=head('รายการวัสดุ','02');
+ function line(x,y,t,size=23){bom+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#173553">'+xml(t)+'</text>'}
+ line(50,155,summary+'   •   '+W+' × '+H+' มม.',27);
+ [['IM','ขนาดแผ่น (มม.)','เต็มแผ่น','ตัดปลาย','รวม (แผ่น)'],...totals()].forEach((r,i)=>{bom+='<rect x="50" y="'+(204+i*80)+'" width="1300" height="78" fill="'+(i%2?'#f1f6fc':'#deebfb')+'"/>';r.forEach((v,j)=>line([78,390,765,980,1160][j],253+i*80,v))});
+ line(55,591,'รวม '+boards.length+' แผ่น',36);line(55,674,$('rotInfo').textContent);line(55,732,$('risk').textContent);line(55,790,$('fabric').textContent);line(55,922,'ยอดวัสดุนับแยกแต่ละแนว ยังไม่หักเศษใช้ซ้ำ • ตรวจขนาดจริงและรายละเอียดใน Excel ก่อนตัด',20);
+ let sew=sewSVG(),h=Number(sew.match(/viewBox="0 0 1440 (\d+)/)[1]),inner=sew.slice(sew.indexOf('>')+1,-6),result=[layout,bom+'</svg>'];
+ for(let y=0;y<h;y+=1020){let end=h-y<=1400?h-y:1020;result.push(body+'<svg x="24" y="14" width="1352" height="944" viewBox="0 '+y+' 1440 '+end+'" overflow="hidden">'+inner+'</svg></svg>');if(y+end>=h)break}
+ return result
+}
+async function renderJPEG(source){
+ let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source);await img.decode();
+ let canvas=document.createElement('canvas');canvas.width=2800;canvas.height=1980;canvas.getContext('2d').drawImage(img,0,0);
+ let blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.97));return new Uint8Array(await blob.arrayBuffer())
+}
+async function pdfBytes(){
+ const pages=pagesForPrint(),enc=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+ function add(a){let b=typeof a==='string'?enc.encode(a):a;chunks.push(b);length+=b.length}
+ function obj(id,s){offsets[id]=length;add(id+' 0 obj\n'+s+'\nendobj\n')}
+ add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+ for(let i=0;i<pages.length;i++){
+ let id=3+i*3,im=await renderJPEG(pages[i]),op='q 842 0 0 595 0 0 cm /Art Do Q\n';
+ obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Art '+(id+2)+' 0 R >> >> /Contents '+(id+1)+' 0 R >>');
+ obj(id+1,'<< /Length '+op.length+' >>\nstream\n'+op+'endstream');offsets[id+2]=length;
+ add((id+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 2800 /Height 1980 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.length+' >>\nstream\n');add(im);add('\nendstream\nendobj\n')
+ }
+ let start=length;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
+ return new Uint8Array(await new Blob(chunks).arrayBuffer())
+}
+async function output(kind){
+ if(!run()||!activeUnits.length||!sewing().valid)return alert('ตรวจ Unit และแนวขอบผ้าใบก่อนส่งออก');
+ if(kind!=='pdf')try{lltRows()}catch(e){lltOpen();return}let busy=$('working');busy.showModal();
+ try{if(kind==='zip')await deliver();else if(kind==='pdf')download('BoardPlan.pdf',await pdfBytes(),'application/pdf');else download('BoardPlan.xlsx',workbook(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+ catch(err){alert('สร้างไฟล์ไม่สำเร็จ กรุณาลองอีกครั้งใน Chrome หรือ Edge • '+err.message)}finally{busy.close()}
+}
+
+async function deliver(){
+ if(!run()||!activeUnits.length)return alert('ตรวจขนาดและเลือก Unit ชั้นบนสุดก่อนโหลดชุดงาน');
+ if(!sewing().valid)return alert('ขอบผ้าใบยังไม่ต่อกัน กรุณาตรวจช่องเว้าหรือมุมที่สัมผัสกันก่อนโหลดครบชุด');
+ let guide='<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BoardPlan • คู่มือ</title><style>'+$('helpCSS').textContent+'#help{margin:auto;width:min(820px,100%)}#help button,#how input,#emptyHelp{display:none}</style><main id="help"><div class="bar"><h2>BoardPlan • คู่มือการใช้งาน</h2></div><div id="how">'+shellText.split('<div id="how">')[1].split('</dialog>')[0].replaceAll('<details','<details open')+'</main></html>';
+ let notes=[$('title').textContent,summary,W+' × '+H+' mm',$('total').textContent,$('risk').textContent,$('fabric').textContent,'เปิด BoardPlan.html หลังแตก ZIP เพื่อทำงานต่อ • คู่มือ Guide.html','ตรวจเทียบต้นฉบับและยืนยันขนาดจริงก่อนสั่งวัสดุหรือตัดผ้าใบ'].join('\r\n');
+ let files={'lltfileup.csv':lltText(),'BoardPlan.html':shareHTML(),'Guide.html':guide,'Layout.svg':boardText(),'BOM.csv':csvText(),'Sewing.svg':sewSVG(),'Summary.txt':'\ufeff'+notes};
+ files['BoardPlan.xlsx']=new Uint8Array(await workbook().arrayBuffer());files['BoardPlan.pdf']=await pdfBytes();
+ download('BoardPlan-'+$('title').textContent.replace(/[^a-zA-Z0-9ก-๙_-]+/g,'-').slice(0,55)+'.zip',makeZip(files),'application/zip')
+}
+function startApp(){
+ let job=document.documentElement?.dataset.job;
+ if(!job)return test54();
+ let obj=JSON.parse(decodeURIComponent(job));special=obj.special||null;
+ for(let k of ['floor','w','h','xs','ys','scope','rotate','seam','houseID','partPlace','assign'])$(k).value=obj.fields[k];
+ $('offset').checked=obj.offset;$('showU').checked=obj.showU;
+ if(run(true)&&mask.length===obj.mask.length){mask=obj.mask.map(Boolean);run(true)}
+}
+startApp()
+</script></html>
