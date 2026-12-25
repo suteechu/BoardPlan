@@ -1,0 +1,6 @@
+# Keep readable source & build tooling local (only publish built index.html)
+src/
+build.mjs
+package.json
+package-lock.json
+node_modules/
